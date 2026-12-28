@@ -307,3 +307,7 @@ node scripts/validate-evaluation.mjs    # avaliação contra a linha de base e d
 A validação roda os testes escondidos em três códigos conhecidos: o projeto sem a mudança (0 de 18 na aceitação e 0 de 15 nas convenções), uma solução que segue o contexto (18 e 15) e uma que funciona mas ignora as convenções (18 e 0).
 
 **Erros de método corrigidos:** a primeira análise somou duas vezes o custo das rodadas com correção e colocava A em US$ 1,68. O Claude Code informa o total acumulado quando uma sessão é retomada, e o script agora desconta o que já tinha sido contado. Este e os outros erros estão em [`docs/evidence/03-erros-de-medicao.md`](docs/evidence/03-erros-de-medicao.md).
+
+## Licença
+
+[MIT](LICENSE). O OpenViking e os plugins têm licenças próprias, citadas em [Stack](#stack).

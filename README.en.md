@@ -307,3 +307,7 @@ node scripts/validate-evaluation.mjs    # evaluation against the baseline and tw
 The validation runs the hidden tests on three known codebases: the project without the change (0 of 18 in acceptance and 0 of 15 in conventions), a solution that follows the context (18 and 15), and one that works but ignores the conventions (18 and 0).
 
 **Method errors fixed:** the first analysis counted the cost of corrected rounds twice and put A at US$ 1.68. Claude Code reports the cumulative total when a session is resumed, and the script now subtracts what had already been counted. This and the other errors are in [`docs/evidence/03-erros-de-medicao.md`](docs/evidence/03-erros-de-medicao.md) (in Portuguese).
+
+## License
+
+[MIT](LICENSE). OpenViking and its plugins have their own licenses, listed in [Stack](#stack).
