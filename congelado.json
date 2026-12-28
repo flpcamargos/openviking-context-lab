@@ -1,0 +1,38 @@
+{
+  "fingerprint": "9ece94e2c061",
+  "frozenAt": "2026-12-27T22:26:17.531Z",
+  "inputs": {
+    "files": {
+      "contexto": "dd606ea78f75d927044eaf2c92f3e829d427b3562e7c172d7fba432b538f5d7f",
+      "cenarios": "f41c3af3ec3f2bc72abec88d8eaa10f6319eb7c772caeecf881fb3b838834acd",
+      "docs/specs": "a643af47609090e9e45359c605b9247f047e49de46c7cd83e381909d9b4b76d1",
+      "avaliacao": "1af7f9fbe59fd832b4803b59e3025ce99d7b3af50801a2127010c0a75a1b4934",
+      "openviking": "6331e117aaf181d1db51f27dae849a7c132fbc308eb0814dfbb317a4143a33c8"
+    },
+    "pins": {
+      "orderService": {
+        "url": "https://github.com/fCamargosRibeiro/order-service.git",
+        "commit": "dc6da11"
+      },
+      "openvikingPlugin": {
+        "url": "https://github.com/volcengine/OpenViking.git",
+        "commit": "a5b735a42162cab72f94c22707ffca692018f30f",
+        "path": "examples/agent-hook-plugin"
+      },
+      "skills": {
+        "url": "https://github.com/mattpocock/skills.git",
+        "version": "1.3.1"
+      },
+      "openviking": "0.6.0",
+      "models": {
+        "embedding": "qwen3-embedding:0.6b",
+        "vlm": "qwen3.5:9b"
+      }
+    },
+    "claude": {
+      "model": "claude-sonnet-5-6",
+      "budgetUsd": 2
+    },
+    "maxCorrections": 2
+  }
+}

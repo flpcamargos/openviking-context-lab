@@ -1,0 +1,4 @@
+src/test/java/com/orderservice/builder/AddressDTOBuilder.java
+src/test/java/com/orderservice/builder/ServiceOrderDTOBuilder.java
+src/test/java/com/orderservice/repository/ServiceOrderRepositoryTest.java
+src/test/java/com/orderservice/service/ServiceOrderServiceTest.java

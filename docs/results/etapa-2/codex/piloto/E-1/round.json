@@ -1,0 +1,98 @@
+{
+  "scenario": "E",
+  "repetition": 1,
+  "id": "E-1",
+  "agent": "codex",
+  "phase": "piloto",
+  "fingerprint": "91db6bfc74e5",
+  "agentVersion": "0.180.0",
+  "model": "gpt-6-luna",
+  "startedAt": "2026-12-28T03:06:30.028Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": null,
+  "tokens": {
+    "input": 46138,
+    "cacheWrite": 0,
+    "cacheRead": 1435359,
+    "output": 11856,
+    "total": 1493353
+  },
+  "toolCalls": 18,
+  "failedTestRuns": 0,
+  "denials": 0,
+  "seconds": 603,
+  "openviking": {
+    "prompts": [
+      {
+        "entries": 8,
+        "tokens": 1526
+      }
+    ],
+    "tokens": 1526,
+    "mcpCalls": 2
+  },
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 15,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 16,
+        "total": 16
+      },
+      "success": true,
+      "failedConventions": [],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "sessionId": "01a2ba9d-25da-79a0-b155-82cbf2ad8f3d",
+      "finished": true,
+      "subtype": "turn.completed",
+      "limitReached": false,
+      "isError": false,
+      "message": "",
+      "costUsd": null,
+      "cumulative": {
+        "input_tokens": 1481497,
+        "cached_input_tokens": 1435359,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 11856,
+        "reasoning_output_tokens": 2719
+      },
+      "usage": {
+        "input": 46138,
+        "cacheWrite": 0,
+        "cacheRead": 1435359,
+        "output": 11856,
+        "total": 1493353
+      },
+      "denials": 0,
+      "toolCalls": 18,
+      "tools": {
+        "mcp__openviking-memory__tree": 1,
+        "command_execution": 11,
+        "mcp__openviking-memory__read": 1,
+        "file_change": 5
+      },
+      "failedTestRuns": 0,
+      "sawEvaluation": false,
+      "timedOut": false,
+      "seconds": 603
+    }
+  ]
+}

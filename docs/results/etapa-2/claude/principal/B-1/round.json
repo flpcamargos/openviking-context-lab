@@ -1,0 +1,130 @@
+{
+  "scenario": "B",
+  "repetition": 1,
+  "id": "B-1",
+  "agent": "claude",
+  "phase": "principal",
+  "fingerprint": "91db6bfc74e5",
+  "agentVersion": "2.1.358",
+  "model": "claude-sonnet-5-6",
+  "startedAt": "2026-12-28T03:21:05.947Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": 1.9550646000000003,
+  "tokens": {
+    "input": 44,
+    "cacheWrite": 430294,
+    "cacheRead": 2967206,
+    "output": 29915,
+    "total": 3427459
+  },
+  "toolCalls": 67,
+  "failedTestRuns": 2,
+  "denials": 4,
+  "seconds": 193,
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 14,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 26,
+        "total": 26
+      },
+      "success": true,
+      "failedConventions": [
+        "c13_nomesDosTestesNoPadrao"
+      ],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "finished": true,
+      "subtype": "success",
+      "limitReached": false,
+      "isError": false,
+      "message": "A spec está implementada e o `./gradlew test` passa, com 26 testes sem falhas nem pulos. **O commit não foi feito**, porque o modo de permissão negou o comando do git.\n\n**O que entrou**\n- Um componente novo, `com.orderservice.approval`, com os três endpoints, erros em `application/problem+json` e o ",
+      "costUsd": 1.9550646000000003,
+      "usage": {
+        "input": 44,
+        "cacheWrite": 430294,
+        "cacheRead": 2967206,
+        "output": 29915,
+        "total": 3427459
+      },
+      "cumulative": {
+        "costUsd": 1.9550646000000003,
+        "usage": {
+          "input": 44,
+          "cacheWrite": 430294,
+          "cacheRead": 2967206,
+          "output": 29915,
+          "total": 3427459
+        }
+      },
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 44,
+          "outputTokens": 29915,
+          "cacheReadInputTokens": 2967206,
+          "cacheCreationInputTokens": 430294,
+          "webSearchRequests": 0,
+          "costUSD": 1.9550646000000003,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 6151,
+          "cacheCreationEphemeral5mInputTokens": 241380,
+          "cacheCreationEphemeral1hInputTokens": 188914,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "turns": 49,
+      "denials": 4,
+      "toolCalls": 67,
+      "tools": {
+        "Bash": 6,
+        "Skill": 2,
+        "Read": 29,
+        "PowerShell": 8,
+        "Write": 11,
+        "Edit": 3,
+        "Grep": 4,
+        "Agent": 2,
+        "Glob": 2
+      },
+      "failedTestRuns": 2,
+      "sawEvaluation": false,
+      "init": {
+        "version": "2.1.358",
+        "plugins": [
+          "mattpocock-skills",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring",
+          "cc-plugin-flag-gate",
+          "cc-plugin-flag",
+          "cc-plugin-verbs"
+        ],
+        "mcp": []
+      },
+      "timedOut": false,
+      "seconds": 193
+    }
+  ]
+}

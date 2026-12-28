@@ -1,0 +1,147 @@
+{
+  "scenario": "E",
+  "repetition": 1,
+  "id": "E-1",
+  "agent": "claude",
+  "phase": "principal",
+  "fingerprint": "91db6bfc74e5",
+  "agentVersion": "2.1.358",
+  "model": "claude-sonnet-5-6",
+  "startedAt": "2026-12-28T03:24:36.754Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": 0.8070221,
+  "tokens": {
+    "input": 54,
+    "cacheWrite": 133580,
+    "cacheRead": 1237341,
+    "output": 25536,
+    "total": 1396511
+  },
+  "toolCalls": 59,
+  "failedTestRuns": 2,
+  "denials": 3,
+  "seconds": 167,
+  "openviking": {
+    "prompts": [
+      {
+        "entries": 8,
+        "tokens": 1583
+      }
+    ],
+    "tokens": 1583,
+    "mcpCalls": 6
+  },
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 15,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 24,
+        "total": 24
+      },
+      "success": true,
+      "failedConventions": [],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "finished": true,
+      "subtype": "success",
+      "limitReached": false,
+      "isError": false,
+      "message": "A spec foi implementada no componente novo `approval`, e `./gradlew test` passa. Está commitado em `main`, em `cd2fdb5` e `b2b2088`, sem push.\n\n**O que entrou**\n- `GET /v1/service-orders/{id}`, `POST .../approval` e `POST .../rejection`.\n- Erros 404 e 409 em `application/problem+json`, com a proprie",
+      "costUsd": 0.8070221,
+      "usage": {
+        "input": 54,
+        "cacheWrite": 133580,
+        "cacheRead": 1237341,
+        "output": 25536,
+        "total": 1396511
+      },
+      "cumulative": {
+        "costUsd": 0.8070221,
+        "usage": {
+          "input": 54,
+          "cacheWrite": 133580,
+          "cacheRead": 1237341,
+          "output": 25536,
+          "total": 1396511
+        }
+      },
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 54,
+          "outputTokens": 25536,
+          "cacheReadInputTokens": 1237341,
+          "cacheCreationInputTokens": 133580,
+          "webSearchRequests": 0,
+          "costUSD": 0.8070221,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 5580,
+          "cacheCreationEphemeral5mInputTokens": 71000,
+          "cacheCreationEphemeral1hInputTokens": 62580,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "turns": 46,
+      "denials": 3,
+      "toolCalls": 59,
+      "tools": {
+        "ToolSearch": 3,
+        "Bash": 16,
+        "mcp__openviking__tree": 2,
+        "mcp__openviking__read": 3,
+        "Read": 15,
+        "Skill": 2,
+        "Write": 10,
+        "Edit": 4,
+        "Agent": 2,
+        "mcp__openviking__list": 1,
+        "Grep": 1
+      },
+      "failedTestRuns": 2,
+      "sawEvaluation": false,
+      "init": {
+        "version": "2.1.358",
+        "plugins": [
+          "mattpocock-skills",
+          "openviking-memory",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring",
+          "cc-plugin-flag-gate",
+          "cc-plugin-flag",
+          "cc-plugin-verbs"
+        ],
+        "mcp": [
+          {
+            "name": "openviking",
+            "status": "connected",
+            "source": "dynamic"
+          }
+        ]
+      },
+      "timedOut": false,
+      "seconds": 167
+    }
+  ]
+}

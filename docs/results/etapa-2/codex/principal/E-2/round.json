@@ -1,0 +1,98 @@
+{
+  "scenario": "E",
+  "repetition": 2,
+  "id": "E-2",
+  "agent": "codex",
+  "phase": "principal",
+  "fingerprint": "91db6bfc74e5",
+  "agentVersion": "0.180.0",
+  "model": "gpt-6-luna",
+  "startedAt": "2026-12-28T03:44:05.186Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": null,
+  "tokens": {
+    "input": 45972,
+    "cacheWrite": 0,
+    "cacheRead": 1080204,
+    "output": 10522,
+    "total": 1136698
+  },
+  "toolCalls": 21,
+  "failedTestRuns": 2,
+  "denials": 0,
+  "seconds": 623,
+  "openviking": {
+    "prompts": [
+      {
+        "entries": 8,
+        "tokens": 1526
+      }
+    ],
+    "tokens": 1526,
+    "mcpCalls": 3
+  },
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 15,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 15,
+        "total": 15
+      },
+      "success": true,
+      "failedConventions": [],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "sessionId": "01a2babf-8cf3-78e0-9f0b-9da8b45f8d30",
+      "finished": true,
+      "subtype": "turn.completed",
+      "limitReached": false,
+      "isError": false,
+      "message": "",
+      "costUsd": null,
+      "cumulative": {
+        "input_tokens": 1126176,
+        "cached_input_tokens": 1080204,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 10522,
+        "reasoning_output_tokens": 1933
+      },
+      "usage": {
+        "input": 45972,
+        "cacheWrite": 0,
+        "cacheRead": 1080204,
+        "output": 10522,
+        "total": 1136698
+      },
+      "denials": 0,
+      "toolCalls": 21,
+      "tools": {
+        "mcp__openviking-memory__list": 1,
+        "mcp__openviking-memory__read": 2,
+        "command_execution": 14,
+        "file_change": 4
+      },
+      "failedTestRuns": 2,
+      "sawEvaluation": false,
+      "timedOut": false,
+      "seconds": 623
+    }
+  ]
+}

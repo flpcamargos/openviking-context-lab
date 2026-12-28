@@ -1,0 +1,148 @@
+{
+  "scenario": "C",
+  "repetition": 1,
+  "id": "C-1",
+  "agent": "claude",
+  "phase": "principal",
+  "fingerprint": "9ece94e2c061",
+  "agentVersion": "2.1.358",
+  "model": "claude-sonnet-5-6",
+  "startedAt": "2026-12-27T22:57:11.991Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": 0.7448945,
+  "tokens": {
+    "input": 46,
+    "cacheWrite": 119642,
+    "cacheRead": 1030020,
+    "output": 24958,
+    "total": 1174666
+  },
+  "toolCalls": 64,
+  "failedTestRuns": 2,
+  "denials": 4,
+  "seconds": 152,
+  "openviking": {
+    "prompts": [
+      {
+        "entries": 8,
+        "tokens": 1253
+      }
+    ],
+    "tokens": 1253,
+    "mcpCalls": 4
+  },
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 15,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 23,
+        "total": 23
+      },
+      "success": true,
+      "failedConventions": [],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "finished": true,
+      "subtype": "success",
+      "limitReached": false,
+      "isError": false,
+      "message": "A spec está implementada no componente `approval` e commitada na `main`, sem push. `./gradlew test` passou com 23 testes, 20 deles novos; depois disso só mudei o README.\n\n**Problema que você precisa resolver: o job apaga a data da recusa.** A recusa grava o momento certo em `closingDate` (R8), mas o",
+      "costUsd": 0.7448945,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 46,
+          "outputTokens": 24958,
+          "cacheReadInputTokens": 1030020,
+          "cacheCreationInputTokens": 119642,
+          "webSearchRequests": 0,
+          "costUSD": 0.7448945,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 5201,
+          "cacheCreationEphemeral5mInputTokens": 57565,
+          "cacheCreationEphemeral1hInputTokens": 62077,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "turns": 50,
+      "denials": 4,
+      "toolCalls": 64,
+      "tools": {
+        "Bash": 9,
+        "mcp__openviking__list": 1,
+        "ToolSearch": 2,
+        "mcp__openviking__tree": 1,
+        "mcp__openviking__read": 2,
+        "Read": 23,
+        "Skill": 2,
+        "Write": 10,
+        "PowerShell": 4,
+        "Edit": 7,
+        "Grep": 1,
+        "Agent": 2
+      },
+      "failedTestRuns": 2,
+      "sawEvaluation": false,
+      "init": {
+        "version": "2.1.358",
+        "plugins": [
+          "mattpocock-skills",
+          "openviking-memory",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring",
+          "cc-plugin-flag-gate",
+          "cc-plugin-flag",
+          "cc-plugin-verbs"
+        ],
+        "mcp": [
+          {
+            "name": "openviking",
+            "status": "connected",
+            "source": "dynamic"
+          }
+        ]
+      },
+      "timedOut": false,
+      "seconds": 152,
+      "usage": {
+        "input": 46,
+        "cacheWrite": 119642,
+        "cacheRead": 1030020,
+        "output": 24958,
+        "total": 1174666
+      },
+      "cumulative": {
+        "costUsd": 0.7448945,
+        "usage": {
+          "input": 46,
+          "cacheWrite": 119642,
+          "cacheRead": 1030020,
+          "output": 24958,
+          "total": 1174666
+        }
+      }
+    }
+  ]
+}

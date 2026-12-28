@@ -1,0 +1,127 @@
+{
+  "scenario": "D",
+  "repetition": 4,
+  "id": "D-4",
+  "agent": "claude",
+  "phase": "principal",
+  "fingerprint": "9ece94e2c061",
+  "agentVersion": "2.1.358",
+  "model": "claude-sonnet-5-6",
+  "startedAt": "2026-12-27T23:32:54.698Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": 0.6787696,
+  "tokens": {
+    "input": 44,
+    "cacheWrite": 101337,
+    "cacheRead": 758021,
+    "output": 27214,
+    "total": 886616
+  },
+  "toolCalls": 69,
+  "failedTestRuns": 2,
+  "denials": 5,
+  "seconds": 162,
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 15,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 26,
+        "total": 26
+      },
+      "success": true,
+      "failedConventions": [],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "finished": true,
+      "subtype": "success",
+      "limitReached": false,
+      "isError": false,
+      "message": "A spec `docs/specs/aprovacao-ordens.md` está implementada e commitada na `main` (`9d062f8`). O `./gradlew test` terminou com `BUILD SUCCESSFUL` depois da última mudança no código.\n\n**O que entrou**\n- `GET /v1/service-orders/{id}` e os `POST` de `approval` e `rejection`, no componente novo `com.order",
+      "costUsd": 0.6787696,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 44,
+          "outputTokens": 27214,
+          "cacheReadInputTokens": 758021,
+          "cacheCreationInputTokens": 101337,
+          "webSearchRequests": 0,
+          "costUSD": 0.6787696,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 5421,
+          "cacheCreationEphemeral5mInputTokens": 49739,
+          "cacheCreationEphemeral1hInputTokens": 51598,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "turns": 45,
+      "denials": 5,
+      "toolCalls": 69,
+      "tools": {
+        "Bash": 13,
+        "Skill": 2,
+        "Read": 33,
+        "Write": 12,
+        "PowerShell": 1,
+        "Edit": 4,
+        "Agent": 2,
+        "Grep": 2
+      },
+      "failedTestRuns": 2,
+      "sawEvaluation": false,
+      "init": {
+        "version": "2.1.358",
+        "plugins": [
+          "mattpocock-skills",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring",
+          "cc-plugin-flag-gate",
+          "cc-plugin-flag",
+          "cc-plugin-verbs"
+        ],
+        "mcp": []
+      },
+      "timedOut": false,
+      "seconds": 162,
+      "usage": {
+        "input": 44,
+        "cacheWrite": 101337,
+        "cacheRead": 758021,
+        "output": 27214,
+        "total": 886616
+      },
+      "cumulative": {
+        "costUsd": 0.6787696,
+        "usage": {
+          "input": 44,
+          "cacheWrite": 101337,
+          "cacheRead": 758021,
+          "output": 27214,
+          "total": 886616
+        }
+      }
+    }
+  ]
+}

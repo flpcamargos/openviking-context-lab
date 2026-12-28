@@ -1,0 +1,100 @@
+{
+  "scenario": "E",
+  "repetition": 3,
+  "id": "E-3",
+  "agent": "codex",
+  "phase": "principal",
+  "fingerprint": "91db6bfc74e5",
+  "agentVersion": "0.180.0",
+  "model": "gpt-6-luna",
+  "startedAt": "2026-12-28T04:17:10.033Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": null,
+  "tokens": {
+    "input": 42104,
+    "cacheWrite": 0,
+    "cacheRead": 1756635,
+    "output": 8645,
+    "total": 1807384
+  },
+  "toolCalls": 26,
+  "failedTestRuns": 1,
+  "denials": 0,
+  "seconds": 580,
+  "openviking": {
+    "prompts": [
+      {
+        "entries": 8,
+        "tokens": 1526
+      }
+    ],
+    "tokens": 1526,
+    "mcpCalls": 2
+  },
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 15,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 13,
+        "total": 13
+      },
+      "success": true,
+      "failedConventions": [],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "sessionId": "01a2badd-d660-74f2-90c8-f917fa29141c",
+      "finished": true,
+      "subtype": "turn.completed",
+      "limitReached": false,
+      "isError": false,
+      "message": "",
+      "costUsd": null,
+      "cumulative": {
+        "input_tokens": 1798739,
+        "cached_input_tokens": 1756635,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 8645,
+        "reasoning_output_tokens": 732
+      },
+      "usage": {
+        "input": 42104,
+        "cacheWrite": 0,
+        "cacheRead": 1756635,
+        "output": 8645,
+        "total": 1807384
+      },
+      "denials": 0,
+      "toolCalls": 26,
+      "tools": {
+        "mcp__openviking-memory__tree": 1,
+        "mcp__openviking-memory__read": 1,
+        "command_execution": 12,
+        "file_change": 5,
+        "collab_tool_call": 5,
+        "sub_agent_activity": 2
+      },
+      "failedTestRuns": 1,
+      "sawEvaluation": false,
+      "timedOut": false,
+      "seconds": 580
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "contentHash": "0a06e07d33123da4d2c7ef20a54da3b2797f29770c71ace67c43e66dd4c6bf6e",
+  "seconds": 823,
+  "tokens": {
+    "qwen3-embedding:0.6b prompt": 146092,
+    "qwen3-embedding:0.6b total": 146092,
+    "ollama/qwen3.5:9b prompt": 186600,
+    "ollama/qwen3.5:9b completion": 54915,
+    "ollama/qwen3.5:9b total": 241515
+  },
+  "models": {
+    "embedding": "qwen3-embedding:0.6b",
+    "vlm": "qwen3.5:9b"
+  },
+  "openviking": "0.6.0"
+}

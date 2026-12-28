@@ -1,0 +1,128 @@
+{
+  "scenario": "B",
+  "repetition": 3,
+  "id": "B-3",
+  "agent": "claude",
+  "phase": "principal",
+  "fingerprint": "9ece94e2c061",
+  "agentVersion": "2.1.358",
+  "model": "claude-sonnet-5-6",
+  "startedAt": "2026-12-27T23:26:09.913Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": 0.6850041000000001,
+  "tokens": {
+    "input": 46,
+    "cacheWrite": 107306,
+    "cacheRead": 992426,
+    "output": 24078,
+    "total": 1123856
+  },
+  "toolCalls": 51,
+  "failedTestRuns": 2,
+  "denials": 4,
+  "seconds": 157,
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 15,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 28,
+        "total": 28
+      },
+      "success": true,
+      "failedConventions": [],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "finished": true,
+      "subtype": "success",
+      "limitReached": false,
+      "isError": false,
+      "message": "A spec está implementada no componente novo `com.orderservice.approval`, e `./gradlew test` passa. Há um problema fora do escopo: **o job sobrescreve a data de recusa (R8)**.\n\n**A decidir: data de recusa**\nO `ProcessesServiceOrderClosed` faz `setClosingDate(LocalDateTime.now())` em toda ordem `CLOSE",
+      "costUsd": 0.6850041000000001,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 46,
+          "outputTokens": 24078,
+          "cacheReadInputTokens": 992426,
+          "cacheCreationInputTokens": 107306,
+          "webSearchRequests": 0,
+          "costUSD": 0.6850041000000001,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 5774,
+          "cacheCreationEphemeral5mInputTokens": 56223,
+          "cacheCreationEphemeral1hInputTokens": 51083,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "turns": 41,
+      "denials": 4,
+      "toolCalls": 51,
+      "tools": {
+        "Bash": 9,
+        "Skill": 2,
+        "Read": 17,
+        "PowerShell": 6,
+        "Write": 10,
+        "Edit": 3,
+        "Agent": 2,
+        "Glob": 1,
+        "Grep": 1
+      },
+      "failedTestRuns": 2,
+      "sawEvaluation": false,
+      "init": {
+        "version": "2.1.358",
+        "plugins": [
+          "mattpocock-skills",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring",
+          "cc-plugin-flag-gate",
+          "cc-plugin-flag",
+          "cc-plugin-verbs"
+        ],
+        "mcp": []
+      },
+      "timedOut": false,
+      "seconds": 157,
+      "usage": {
+        "input": 46,
+        "cacheWrite": 107306,
+        "cacheRead": 992426,
+        "output": 24078,
+        "total": 1123856
+      },
+      "cumulative": {
+        "costUsd": 0.6850041000000001,
+        "usage": {
+          "input": 46,
+          "cacheWrite": 107306,
+          "cacheRead": 992426,
+          "output": 24078,
+          "total": 1123856
+        }
+      }
+    }
+  ]
+}

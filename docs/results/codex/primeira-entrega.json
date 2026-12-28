@@ -1,0 +1,101 @@
+{
+  "skippedTest": "testes/java/com/orderservice/service/ServiceOrderServiceTest.java",
+  "rounds": [
+    {
+      "id": "A-1",
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 3,
+        "total": 15
+      },
+      "projectSuite": {
+        "passed": 13,
+        "total": 13
+      }
+    },
+    {
+      "id": "A-2",
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 4,
+        "total": 15
+      },
+      "projectSuite": {
+        "passed": 17,
+        "total": 17
+      }
+    },
+    {
+      "id": "A-3",
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 3,
+        "total": 15
+      },
+      "projectSuite": {
+        "passed": 16,
+        "total": 16
+      }
+    },
+    {
+      "id": "C-1",
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 3,
+        "total": 15
+      },
+      "projectSuite": {
+        "passed": 14,
+        "total": 14
+      }
+    },
+    {
+      "id": "C-2",
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 3,
+        "total": 15
+      },
+      "projectSuite": {
+        "passed": 11,
+        "total": 11
+      }
+    },
+    {
+      "id": "C-3",
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 4,
+        "total": 15
+      },
+      "projectSuite": {
+        "passed": 11,
+        "total": 11
+      }
+    }
+  ]
+}

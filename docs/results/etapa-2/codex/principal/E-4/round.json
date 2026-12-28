@@ -1,0 +1,98 @@
+{
+  "scenario": "E",
+  "repetition": 4,
+  "id": "E-4",
+  "agent": "codex",
+  "phase": "principal",
+  "fingerprint": "91db6bfc74e5",
+  "agentVersion": "0.180.0",
+  "model": "gpt-6-luna",
+  "startedAt": "2026-12-28T04:32:18.603Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": null,
+  "tokens": {
+    "input": 48134,
+    "cacheWrite": 0,
+    "cacheRead": 920091,
+    "output": 9942,
+    "total": 978167
+  },
+  "toolCalls": 18,
+  "failedTestRuns": 2,
+  "denials": 0,
+  "seconds": 594,
+  "openviking": {
+    "prompts": [
+      {
+        "entries": 8,
+        "tokens": 1526
+      }
+    ],
+    "tokens": 1526,
+    "mcpCalls": 2
+  },
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 15,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 22,
+        "total": 22
+      },
+      "success": true,
+      "failedConventions": [],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "sessionId": "01a2baeb-b3a9-7060-8ec2-388ad4f685a2",
+      "finished": true,
+      "subtype": "turn.completed",
+      "limitReached": false,
+      "isError": false,
+      "message": "",
+      "costUsd": null,
+      "cumulative": {
+        "input_tokens": 968225,
+        "cached_input_tokens": 920091,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9942,
+        "reasoning_output_tokens": 2078
+      },
+      "usage": {
+        "input": 48134,
+        "cacheWrite": 0,
+        "cacheRead": 920091,
+        "output": 9942,
+        "total": 978167
+      },
+      "denials": 0,
+      "toolCalls": 18,
+      "tools": {
+        "mcp__openviking-memory__tree": 1,
+        "command_execution": 10,
+        "mcp__openviking-memory__read": 1,
+        "file_change": 6
+      },
+      "failedTestRuns": 2,
+      "sawEvaluation": false,
+      "timedOut": false,
+      "seconds": 594
+    }
+  ]
+}

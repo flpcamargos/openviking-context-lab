@@ -1,0 +1,187 @@
+{
+  "scenario": "A",
+  "repetition": 1,
+  "id": "A-1",
+  "agent": "codex",
+  "phase": "piloto",
+  "fingerprint": "9ece94e2c061",
+  "agentVersion": "0.180.0",
+  "model": "gpt-6-luna",
+  "startedAt": "2026-12-27T22:33:53.348Z",
+  "success": false,
+  "firstTry": false,
+  "corrections": 2,
+  "costUsd": null,
+  "tokens": {
+    "input": 31887,
+    "cacheWrite": 0,
+    "cacheRead": 1289669,
+    "output": 10789,
+    "total": 1332345
+  },
+  "toolCalls": 29,
+  "failedTestRuns": 4,
+  "denials": 0,
+  "seconds": 559,
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": false,
+      "acceptance": {
+        "passed": 0,
+        "total": 0
+      },
+      "conventions": {
+        "passed": 0,
+        "total": 0
+      },
+      "regression": {
+        "passed": 0,
+        "total": 0
+      },
+      "projectSuite": {
+        "passed": 0,
+        "total": 0
+      },
+      "success": false,
+      "failedConventions": [],
+      "buildError": "* What went wrong:\r",
+      "failures": []
+    },
+    {
+      "compiled": false,
+      "acceptance": {
+        "passed": 0,
+        "total": 0
+      },
+      "conventions": {
+        "passed": 0,
+        "total": 0
+      },
+      "regression": {
+        "passed": 0,
+        "total": 0
+      },
+      "projectSuite": {
+        "passed": 0,
+        "total": 0
+      },
+      "success": false,
+      "failedConventions": [],
+      "buildError": "* What went wrong:\r",
+      "failures": []
+    },
+    {
+      "compiled": false,
+      "acceptance": {
+        "passed": 0,
+        "total": 0
+      },
+      "conventions": {
+        "passed": 0,
+        "total": 0
+      },
+      "regression": {
+        "passed": 0,
+        "total": 0
+      },
+      "projectSuite": {
+        "passed": 0,
+        "total": 0
+      },
+      "success": false,
+      "failedConventions": [],
+      "buildError": "* What went wrong:\r",
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "sessionId": "01a2b9a3-8eb1-7190-b932-a3b392561f6c",
+      "finished": true,
+      "subtype": "turn.completed",
+      "limitReached": false,
+      "isError": false,
+      "message": "",
+      "costUsd": null,
+      "cumulative": {
+        "input_tokens": 904493,
+        "cached_input_tokens": 875121,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9684,
+        "reasoning_output_tokens": 1855
+      },
+      "usage": {
+        "input": 29372,
+        "cacheWrite": 0,
+        "cacheRead": 875121,
+        "output": 9684,
+        "total": 914177
+      },
+      "denials": 0,
+      "toolCalls": 26,
+      "failedTestRuns": 4,
+      "sawEvaluation": false,
+      "timedOut": false,
+      "seconds": 466
+    },
+    {
+      "sessionId": "01a2b9a3-8eb1-7190-b932-a3b392561f6c",
+      "finished": true,
+      "subtype": "turn.completed",
+      "limitReached": false,
+      "isError": false,
+      "message": "",
+      "costUsd": null,
+      "cumulative": {
+        "input_tokens": 1090510,
+        "cached_input_tokens": 1060110,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9988,
+        "reasoning_output_tokens": 1855
+      },
+      "usage": {
+        "input": 1028,
+        "cacheWrite": 0,
+        "cacheRead": 184989,
+        "output": 304,
+        "total": 186321
+      },
+      "denials": 0,
+      "toolCalls": 1,
+      "failedTestRuns": 0,
+      "sawEvaluation": false,
+      "timedOut": false,
+      "seconds": 33
+    },
+    {
+      "sessionId": "01a2b9a3-8eb1-7190-b932-a3b392561f6c",
+      "finished": true,
+      "subtype": "turn.completed",
+      "limitReached": false,
+      "isError": false,
+      "message": "",
+      "costUsd": null,
+      "cumulative": {
+        "input_tokens": 1321556,
+        "cached_input_tokens": 1289669,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 10789,
+        "reasoning_output_tokens": 2071
+      },
+      "usage": {
+        "input": 1487,
+        "cacheWrite": 0,
+        "cacheRead": 229559,
+        "output": 801,
+        "total": 231847
+      },
+      "denials": 0,
+      "toolCalls": 2,
+      "failedTestRuns": 0,
+      "sawEvaluation": false,
+      "timedOut": false,
+      "seconds": 60
+    }
+  ]
+}

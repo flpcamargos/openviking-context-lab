@@ -1,0 +1,28 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 1933,
+    "observability": { "metrics": { "enabled": true, "exporters": { "prometheus": { "enabled": true } } } }
+  },
+  "storage": {
+    "workspace": "@DATA@",
+    "vectordb": { "backend": "local", "name": "context" },
+    "agfs": { "backend": "local" }
+  },
+  "embedding": {
+    "dense": {
+      "provider": "ollama",
+      "model": "qwen3-embedding:0.6b",
+      "api_base": "http://@OLLAMA@/v1",
+      "dimension": 1024
+    }
+  },
+  "vlm": {
+    "provider": "litellm",
+    "model": "ollama/qwen3.5:9b",
+    "api_key": "no-key",
+    "api_base": "http://@OLLAMA@",
+    "temperature": 0,
+    "extra_request_body": { "think": false }
+  }
+}

@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 706" width="860" height="706" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-label="Claude Code: o que cada contexto custou e entregou">
+<rect width="860" height="706" fill="#ffffff"/>
+<text x="24" y="34" font-size="18" font-weight="600" fill="#191919">Claude Code: o que cada contexto custou e entregou</text>
+<text x="24" y="56" font-size="13" fill="#666666">Um ponto por rodada, 5 por cenário. O traço e o número à direita são a mediana.</text>
+<text x="24" y="98" font-size="14" font-weight="600" fill="#191919">Custo por rodada (US$)</text>
+<line x1="170" x2="170" y1="110" y2="252" stroke="#c2c2c2"/>
+<text x="170" y="268" font-size="12" fill="#666666" text-anchor="middle">0</text>
+<line x1="294" x2="294" y1="110" y2="252" stroke="#e7e7e7"/>
+<text x="294" y="268" font-size="12" fill="#666666" text-anchor="middle">0,50</text>
+<line x1="418" x2="418" y1="110" y2="252" stroke="#e7e7e7"/>
+<text x="418" y="268" font-size="12" fill="#666666" text-anchor="middle">1</text>
+<line x1="542" x2="542" y1="110" y2="252" stroke="#e7e7e7"/>
+<text x="542" y="268" font-size="12" fill="#666666" text-anchor="middle">1,50</text>
+<line x1="666" x2="666" y1="110" y2="252" stroke="#e7e7e7"/>
+<text x="666" y="268" font-size="12" fill="#666666" text-anchor="middle">2</text>
+<line x1="790" x2="790" y1="110" y2="252" stroke="#e7e7e7"/>
+<text x="790" y="268" font-size="12" fill="#666666" text-anchor="middle">2,50</text>
+<text x="158" y="134" font-size="13" fill="#191919" text-anchor="end">AGENTS.md completo</text>
+<circle cx="598.4" cy="130.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="599.9" cy="135.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="653.6" cy="130.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="654.9" cy="135.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="692.7" cy="130.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="653.6" x2="653.6" y1="116" y2="144" stroke="#191919" stroke-width="2"/>
+<text x="804" y="134" font-size="13" font-weight="600" fill="#191919">1,95</text>
+<text x="158" y="168" font-size="13" fill="#191919" text-anchor="end">OpenViking</text>
+<circle cx="384.9" cy="164.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="385.2" cy="169.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="387.8" cy="164.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="393.9" cy="164.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="396.9" cy="169.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="387.8" x2="387.8" y1="150" y2="178" stroke="#191919" stroke-width="2"/>
+<text x="804" y="168" font-size="13" font-weight="600" fill="#191919">0,88</text>
+<text x="158" y="202" font-size="13" fill="#191919" text-anchor="end">AGENTS.md enxuto</text>
+<circle cx="317.0" cy="198.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="336.6" cy="198.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="347.0" cy="198.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="354.8" cy="198.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="364.8" cy="198.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="347.0" x2="347.0" y1="184" y2="212" stroke="#191919" stroke-width="2"/>
+<text x="804" y="202" font-size="13" font-weight="600" fill="#191919">0,71</text>
+<text x="158" y="236" font-size="13" fill="#191919" text-anchor="end">OpenViking + instrução</text>
+<circle cx="370.1" cy="232.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="373.0" cy="232.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="380.2" cy="232.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="388.3" cy="232.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="390.2" cy="237.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="380.2" x2="380.2" y1="218" y2="246" stroke="#191919" stroke-width="2"/>
+<text x="804" y="236" font-size="13" font-weight="600" fill="#191919">0,85</text>
+<text x="24" y="308" font-size="14" font-weight="600" fill="#191919">Tokens, com cache lido (mil)</text>
+<line x1="170" x2="170" y1="320" y2="462" stroke="#c2c2c2"/>
+<text x="170" y="478" font-size="12" fill="#666666" text-anchor="middle">0</text>
+<line x1="294" x2="294" y1="320" y2="462" stroke="#e7e7e7"/>
+<text x="294" y="478" font-size="12" fill="#666666" text-anchor="middle">1.000</text>
+<line x1="418" x2="418" y1="320" y2="462" stroke="#e7e7e7"/>
+<text x="418" y="478" font-size="12" fill="#666666" text-anchor="middle">2.000</text>
+<line x1="542" x2="542" y1="320" y2="462" stroke="#e7e7e7"/>
+<text x="542" y="478" font-size="12" fill="#666666" text-anchor="middle">3.000</text>
+<line x1="666" x2="666" y1="320" y2="462" stroke="#e7e7e7"/>
+<text x="666" y="478" font-size="12" fill="#666666" text-anchor="middle">4.000</text>
+<line x1="790" x2="790" y1="320" y2="462" stroke="#e7e7e7"/>
+<text x="790" y="478" font-size="12" fill="#666666" text-anchor="middle">5.000</text>
+<text x="158" y="344" font-size="13" fill="#191919" text-anchor="end">AGENTS.md completo</text>
+<circle cx="567.4" cy="340.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="590.1" cy="340.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="595.0" cy="340.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="664.8" cy="340.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="705.8" cy="340.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="595.0" x2="595.0" y1="326" y2="354" stroke="#191919" stroke-width="2"/>
+<text x="804" y="344" font-size="13" font-weight="600" fill="#191919">3.427</text>
+<text x="158" y="378" font-size="13" fill="#191919" text-anchor="end">OpenViking</text>
+<circle cx="339.6" cy="374.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="341.0" cy="379.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="344.8" cy="374.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="357.8" cy="374.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="367.1" cy="374.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="344.8" x2="344.8" y1="360" y2="388" stroke="#191919" stroke-width="2"/>
+<text x="804" y="378" font-size="13" font-weight="600" fill="#191919">1.410</text>
+<text x="158" y="412" font-size="13" fill="#191919" text-anchor="end">AGENTS.md enxuto</text>
+<circle cx="279.6" cy="408.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="291.9" cy="408.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="313.5" cy="408.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="330.2" cy="408.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="346.7" cy="408.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="313.5" x2="313.5" y1="394" y2="422" stroke="#191919" stroke-width="2"/>
+<text x="804" y="412" font-size="13" font-weight="600" fill="#191919">1.157</text>
+<text x="158" y="446" font-size="13" fill="#191919" text-anchor="end">OpenViking + instrução</text>
+<circle cx="318.5" cy="442.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="329.7" cy="442.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="340.1" cy="442.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="341.9" cy="447.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="343.2" cy="442.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="340.1" x2="340.1" y1="428" y2="456" stroke="#191919" stroke-width="2"/>
+<text x="804" y="446" font-size="13" font-weight="600" fill="#191919">1.372</text>
+<text x="24" y="518" font-size="14" font-weight="600" fill="#191919">Convenções seguidas (de 15)</text>
+<line x1="170" x2="170" y1="530" y2="672" stroke="#c2c2c2"/>
+<text x="170" y="688" font-size="12" fill="#666666" text-anchor="middle">0</text>
+<line x1="376.66666666666663" x2="376.66666666666663" y1="530" y2="672" stroke="#e7e7e7"/>
+<text x="376.66666666666663" y="688" font-size="12" fill="#666666" text-anchor="middle">5</text>
+<line x1="583.3333333333333" x2="583.3333333333333" y1="530" y2="672" stroke="#e7e7e7"/>
+<text x="583.3333333333333" y="688" font-size="12" fill="#666666" text-anchor="middle">10</text>
+<line x1="790" x2="790" y1="530" y2="672" stroke="#e7e7e7"/>
+<text x="790" y="688" font-size="12" fill="#666666" text-anchor="middle">15</text>
+<text x="158" y="554" font-size="13" fill="#191919" text-anchor="end">AGENTS.md completo</text>
+<circle cx="748.7" cy="550.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="790.0" cy="550.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="790.0" cy="555.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="790.0" cy="545.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="790.0" cy="560.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="790.0" x2="790.0" y1="536" y2="564" stroke="#191919" stroke-width="2"/>
+<text x="804" y="554" font-size="13" font-weight="600" fill="#191919">15</text>
+<text x="158" y="588" font-size="13" fill="#191919" text-anchor="end">OpenViking</text>
+<circle cx="748.7" cy="584.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="790.0" cy="584.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="790.0" cy="589.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="790.0" cy="579.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="790.0" cy="594.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="790.0" x2="790.0" y1="570" y2="598" stroke="#191919" stroke-width="2"/>
+<text x="804" y="588" font-size="13" font-weight="600" fill="#191919">15</text>
+<text x="158" y="622" font-size="13" fill="#191919" text-anchor="end">AGENTS.md enxuto</text>
+<circle cx="790.0" cy="618.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="790.0" cy="623.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="790.0" cy="613.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="790.0" cy="628.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="790.0" cy="608.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="790.0" x2="790.0" y1="604" y2="632" stroke="#191919" stroke-width="2"/>
+<text x="804" y="622" font-size="13" font-weight="600" fill="#191919">15</text>
+<text x="158" y="656" font-size="13" fill="#191919" text-anchor="end">OpenViking + instrução</text>
+<circle cx="790.0" cy="652.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="790.0" cy="657.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="790.0" cy="647.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="790.0" cy="662.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="790.0" cy="642.0" r="4.5" fill="#257de0" fill-opacity="0.85" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="790.0" x2="790.0" y1="638" y2="666" stroke="#191919" stroke-width="2"/>
+<text x="804" y="656" font-size="13" font-weight="600" fill="#191919">15</text>
+</svg>

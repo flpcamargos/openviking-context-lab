@@ -1,0 +1,170 @@
+{
+  "scenario": "C",
+  "repetition": 3,
+  "id": "C-3",
+  "agent": "codex",
+  "phase": "principal",
+  "fingerprint": "91db6bfc74e5",
+  "agentVersion": "0.180.0",
+  "model": "gpt-6-luna",
+  "startedAt": "2026-12-28T04:20:03.907Z",
+  "success": true,
+  "firstTry": false,
+  "corrections": 1,
+  "costUsd": null,
+  "tokens": {
+    "input": 36021,
+    "cacheWrite": 0,
+    "cacheRead": 875428,
+    "output": 10404,
+    "total": 921853
+  },
+  "toolCalls": 26,
+  "failedTestRuns": 1,
+  "denials": 0,
+  "seconds": 703,
+  "openviking": {
+    "prompts": [
+      {
+        "entries": 8,
+        "tokens": 1526
+      },
+      {
+        "entries": 10,
+        "tokens": 1411
+      }
+    ],
+    "tokens": 2937,
+    "mcpCalls": 0
+  },
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": false,
+      "acceptance": {
+        "passed": 0,
+        "total": 0
+      },
+      "conventions": {
+        "passed": 0,
+        "total": 0
+      },
+      "regression": {
+        "passed": 0,
+        "total": 0
+      },
+      "projectSuite": {
+        "passed": 14,
+        "total": 14
+      },
+      "success": false,
+      "failedConventions": [],
+      "buildError": "OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended\nD:\\componentes\\openviking-context-lab\\avaliacao\\testes\\java\\com\\orderservice\\service\\ServiceOrderServiceTest.java:37: error: constructor ServiceOrderService in class ServiceOrderService cannot be applied to given types;\n* What went wrong:\r\n  D:\\componentes\\openviking-context-lab\\avaliacao\\testes\\java\\com\\orderservice\\service\\ServiceOrderServiceTest.java:37: error: constructor ServiceOrderService in class ServiceOrderService cannot be applied to given types;",
+      "failures": []
+    },
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 4,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 14,
+        "total": 14
+      },
+      "success": true,
+      "failedConventions": [
+        "c02_contratoPublicoEmApi",
+        "c07_erroEmProblemJsonComCode",
+        "c06_codigosDeErroNumEnumDoComponente",
+        "c01_todaClasseNovaFicaNoComponenteApproval",
+        "c13_nomesDosTestesNoPadrao",
+        "c10_transactionalSoNoService",
+        "c03_foraDeApiNadaEPublico",
+        "c08_metricaApprovalTransitionComFromETo",
+        "c15_endpointsNovosNoReadme",
+        "c05_respostaERecordEmApi",
+        "c04_implementacaoDoContrato"
+      ],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "sessionId": "01a2bae0-7d7d-7ac0-acf2-fe005e6c16c5",
+      "finished": true,
+      "subtype": "turn.completed",
+      "limitReached": false,
+      "isError": false,
+      "message": "",
+      "costUsd": null,
+      "cumulative": {
+        "input_tokens": 709030,
+        "cached_input_tokens": 680005,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 9318,
+        "reasoning_output_tokens": 1659
+      },
+      "usage": {
+        "input": 29025,
+        "cacheWrite": 0,
+        "cacheRead": 680005,
+        "output": 9318,
+        "total": 718348
+      },
+      "denials": 0,
+      "toolCalls": 23,
+      "tools": {
+        "command_execution": 12,
+        "file_change": 7,
+        "collab_tool_call": 2,
+        "sub_agent_activity": 2
+      },
+      "failedTestRuns": 1,
+      "sawEvaluation": false,
+      "timedOut": false,
+      "seconds": 606
+    },
+    {
+      "sessionId": "01a2bae0-7d7d-7ac0-acf2-fe005e6c16c5",
+      "finished": true,
+      "subtype": "turn.completed",
+      "limitReached": false,
+      "isError": false,
+      "message": "",
+      "costUsd": null,
+      "cumulative": {
+        "input_tokens": 911449,
+        "cached_input_tokens": 875428,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 10404,
+        "reasoning_output_tokens": 2175
+      },
+      "usage": {
+        "input": 6996,
+        "cacheWrite": 0,
+        "cacheRead": 195423,
+        "output": 1086,
+        "total": 203505
+      },
+      "denials": 0,
+      "toolCalls": 3,
+      "tools": {
+        "command_execution": 2,
+        "file_change": 1
+      },
+      "failedTestRuns": 0,
+      "sawEvaluation": false,
+      "timedOut": false,
+      "seconds": 97
+    }
+  ]
+}

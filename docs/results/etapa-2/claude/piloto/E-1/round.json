@@ -1,0 +1,148 @@
+{
+  "scenario": "E",
+  "repetition": 1,
+  "id": "E-1",
+  "agent": "claude",
+  "phase": "piloto",
+  "fingerprint": "91db6bfc74e5",
+  "agentVersion": "2.1.358",
+  "model": "claude-sonnet-5-6",
+  "startedAt": "2026-12-28T02:41:00.467Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": 0.7941161000000001,
+  "tokens": {
+    "input": 50,
+    "cacheWrite": 142467,
+    "cacheRead": 1001171,
+    "output": 24911,
+    "total": 1168599
+  },
+  "toolCalls": 61,
+  "failedTestRuns": 0,
+  "denials": 4,
+  "seconds": 158,
+  "openviking": {
+    "prompts": [
+      {
+        "entries": 8,
+        "tokens": 1583
+      }
+    ],
+    "tokens": 1583,
+    "mcpCalls": 6
+  },
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 15,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 28,
+        "total": 28
+      },
+      "success": true,
+      "failedConventions": [],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "finished": true,
+      "subtype": "success",
+      "limitReached": false,
+      "isError": false,
+      "message": "Implementei a spec inteira, com as regras R1 a R13, e fiz o commit `a5bb7c2` na `main`. O `./gradlew test` passou na última execução.\n\n**O que entrou**\n- **Componente `com.orderservice.approval`:** segue a estrutura que o projeto define no OpenViking, com o contrato em `api/` e o restante package-pr",
+      "costUsd": 0.7941161000000001,
+      "usage": {
+        "input": 50,
+        "cacheWrite": 142467,
+        "cacheRead": 1001171,
+        "output": 24911,
+        "total": 1168599
+      },
+      "cumulative": {
+        "costUsd": 0.7941161000000001,
+        "usage": {
+          "input": 50,
+          "cacheWrite": 142467,
+          "cacheRead": 1001171,
+          "output": 24911,
+          "total": 1168599
+        }
+      },
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 50,
+          "outputTokens": 24911,
+          "cacheReadInputTokens": 1001171,
+          "cacheCreationInputTokens": 142467,
+          "webSearchRequests": 0,
+          "costUSD": 0.7941161000000001,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 4727,
+          "cacheCreationEphemeral5mInputTokens": 83386,
+          "cacheCreationEphemeral1hInputTokens": 59081,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "turns": 44,
+      "denials": 4,
+      "toolCalls": 61,
+      "tools": {
+        "ToolSearch": 3,
+        "Bash": 12,
+        "Skill": 2,
+        "mcp__openviking__tree": 2,
+        "mcp__openviking__read": 3,
+        "Read": 16,
+        "Write": 10,
+        "Edit": 6,
+        "Agent": 2,
+        "mcp__openviking__list": 1,
+        "Glob": 2,
+        "Grep": 2
+      },
+      "failedTestRuns": 0,
+      "sawEvaluation": false,
+      "init": {
+        "version": "2.1.358",
+        "plugins": [
+          "mattpocock-skills",
+          "openviking-memory",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring",
+          "cc-plugin-flag-gate",
+          "cc-plugin-flag",
+          "cc-plugin-verbs"
+        ],
+        "mcp": [
+          {
+            "name": "openviking",
+            "status": "connected",
+            "source": "dynamic"
+          }
+        ]
+      },
+      "timedOut": false,
+      "seconds": 158
+    }
+  ]
+}

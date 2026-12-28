@@ -1,0 +1,128 @@
+{
+  "scenario": "D",
+  "repetition": 2,
+  "id": "D-2",
+  "agent": "claude",
+  "phase": "principal",
+  "fingerprint": "9ece94e2c061",
+  "agentVersion": "2.1.358",
+  "model": "claude-sonnet-5-6",
+  "startedAt": "2026-12-27T23:00:08.494Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": 0.7225317,
+  "tokens": {
+    "input": 50,
+    "cacheWrite": 104722,
+    "cacheRead": 955807,
+    "output": 28365,
+    "total": 1088944
+  },
+  "toolCalls": 83,
+  "failedTestRuns": 2,
+  "denials": 5,
+  "seconds": 196,
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 15,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 26,
+        "total": 26
+      },
+      "success": true,
+      "failedConventions": [],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "finished": true,
+      "subtype": "success",
+      "limitReached": false,
+      "isError": false,
+      "message": "A spec está implementada e o `./gradlew test` passa, mas **não consegui fazer o commit**: o modo de permissão negou o `git add` e o `git commit`. As mudanças estão no working tree. Para commitar:\n\n```bash\ngit add README.md src\ngit commit -m \"feat: consulta, aprovação e recusa de ordens de serviço\" -",
+      "costUsd": 0.7225317,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 50,
+          "outputTokens": 28365,
+          "cacheReadInputTokens": 955807,
+          "cacheCreationInputTokens": 104722,
+          "webSearchRequests": 0,
+          "costUSD": 0.7225317,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 6037,
+          "cacheCreationEphemeral5mInputTokens": 50458,
+          "cacheCreationEphemeral1hInputTokens": 54264,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "turns": 54,
+      "denials": 5,
+      "toolCalls": 83,
+      "tools": {
+        "Bash": 4,
+        "Skill": 2,
+        "Read": 41,
+        "Glob": 3,
+        "PowerShell": 9,
+        "Write": 10,
+        "Edit": 10,
+        "Agent": 2,
+        "Grep": 2
+      },
+      "failedTestRuns": 2,
+      "sawEvaluation": false,
+      "init": {
+        "version": "2.1.358",
+        "plugins": [
+          "mattpocock-skills",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring",
+          "cc-plugin-flag-gate",
+          "cc-plugin-flag",
+          "cc-plugin-verbs"
+        ],
+        "mcp": []
+      },
+      "timedOut": false,
+      "seconds": 196,
+      "usage": {
+        "input": 50,
+        "cacheWrite": 104722,
+        "cacheRead": 955807,
+        "output": 28365,
+        "total": 1088944
+      },
+      "cumulative": {
+        "costUsd": 0.7225317,
+        "usage": {
+          "input": 50,
+          "cacheWrite": 104722,
+          "cacheRead": 955807,
+          "output": 28365,
+          "total": 1088944
+        }
+      }
+    }
+  ]
+}

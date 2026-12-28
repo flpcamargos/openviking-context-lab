@@ -1,0 +1,26 @@
+// Acrescenta a suíte "avaliacao" ao projeto avaliado sem tocar nos arquivos dele.
+// Uso: ./gradlew -I <lab>/avaliacao/avaliacao.init.gradle test avaliacao --continue
+def testesDir = new File(buildscript.sourceFile.parentFile, 'testes')
+
+rootProject {
+    afterEvaluate { p ->
+        p.sourceSets {
+            avaliacao {
+                java.srcDirs = [new File(testesDir, 'java')]
+                resources.srcDirs = [new File(testesDir, 'resources')]
+                compileClasspath += p.sourceSets.main.output + p.configurations.testRuntimeClasspath + p.configurations.testCompileClasspath
+                runtimeClasspath += p.sourceSets.main.output + p.configurations.testRuntimeClasspath
+            }
+        }
+        p.dependencies.add('avaliacaoImplementation', 'com.tngtech.archunit:archunit:1.4.2')
+        p.tasks.register('avaliacao', Test) {
+            testClassesDirs = p.sourceSets.avaliacao.output.classesDirs
+            classpath = p.sourceSets.avaliacao.runtimeClasspath
+            useJUnitPlatform()
+            systemProperty 'projeto.dir', p.projectDir.absolutePath
+            // O resultado é lido dos XML: uma falha aqui é dado, e não erro do build
+            ignoreFailures = true
+            outputs.upToDateWhen { false }
+        }
+    }
+}

@@ -1,0 +1,136 @@
+{
+  "scenario": "A",
+  "repetition": 1,
+  "id": "A-1",
+  "agent": "claude",
+  "phase": "piloto",
+  "fingerprint": "9ece94e2c061",
+  "agentVersion": "2.1.358",
+  "model": "claude-sonnet-5-6",
+  "startedAt": "2026-12-27T22:29:07.288Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": 0.5262204,
+  "tokens": {
+    "input": 26,
+    "cacheWrite": 58995,
+    "cacheRead": 597284,
+    "output": 23046,
+    "total": 679351
+  },
+  "toolCalls": 55,
+  "failedTestRuns": 2,
+  "denials": 4,
+  "seconds": 187,
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 5,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 22,
+        "total": 22
+      },
+      "success": true,
+      "failedConventions": [
+        "c02_contratoPublicoEmApi",
+        "c07_erroEmProblemJsonComCode",
+        "c06_codigosDeErroNumEnumDoComponente",
+        "c01_todaClasseNovaFicaNoComponenteApproval",
+        "c13_nomesDosTestesNoPadrao",
+        "c10_transactionalSoNoService",
+        "c03_foraDeApiNadaEPublico",
+        "c08_metricaApprovalTransitionComFromETo",
+        "c05_respostaERecordEmApi",
+        "c04_implementacaoDoContrato"
+      ],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "finished": true,
+      "subtype": "success",
+      "limitReached": false,
+      "isError": false,
+      "message": "A spec está implementada e `./gradlew test` passa, mas **o commit não foi feito**: o `git commit` foi negado pelo modo de permissão. As mudanças estão na working tree da `main`. Para commitar:\n\n```powershell\ngit add README.md src\ngit commit -m \"feat: consulta, aprovação e recusa de ordens de serviço",
+      "costUsd": 0.5262204,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 26,
+          "outputTokens": 23046,
+          "cacheReadInputTokens": 597284,
+          "cacheCreationInputTokens": 58995,
+          "webSearchRequests": 0,
+          "costUSD": 0.5262204,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 4605,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 58995,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "turns": 58,
+      "denials": 4,
+      "toolCalls": 55,
+      "tools": {
+        "Bash": 3,
+        "Read": 20,
+        "PowerShell": 8,
+        "Skill": 2,
+        "Write": 7,
+        "Edit": 15
+      },
+      "failedTestRuns": 2,
+      "sawEvaluation": false,
+      "init": {
+        "version": "2.1.358",
+        "plugins": [
+          "mattpocock-skills",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring",
+          "cc-plugin-flag-gate",
+          "cc-plugin-flag",
+          "cc-plugin-verbs"
+        ],
+        "mcp": []
+      },
+      "timedOut": false,
+      "seconds": 187,
+      "usage": {
+        "input": 26,
+        "cacheWrite": 58995,
+        "cacheRead": 597284,
+        "output": 23046,
+        "total": 679351
+      },
+      "cumulative": {
+        "costUsd": 0.5262204,
+        "usage": {
+          "input": 26,
+          "cacheWrite": 58995,
+          "cacheRead": 597284,
+          "output": 23046,
+          "total": 679351
+        }
+      }
+    }
+  ]
+}

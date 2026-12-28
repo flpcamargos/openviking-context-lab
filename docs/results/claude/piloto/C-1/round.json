@@ -1,0 +1,135 @@
+{
+  "scenario": "C",
+  "repetition": 1,
+  "id": "C-1",
+  "agent": "claude",
+  "phase": "piloto",
+  "fingerprint": "9ece94e2c061",
+  "agentVersion": "2.1.358",
+  "model": "claude-sonnet-5-6",
+  "startedAt": "2026-12-27T22:29:09.784Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": 0.7234360999999999,
+  "tokens": {
+    "input": 42,
+    "cacheWrite": 121508,
+    "cacheRead": 837236,
+    "output": 24607,
+    "total": 983393
+  },
+  "toolCalls": 59,
+  "failedTestRuns": 0,
+  "denials": 2,
+  "seconds": 205,
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 15,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 28,
+        "total": 28
+      },
+      "success": true,
+      "failedConventions": [],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "finished": true,
+      "subtype": "success",
+      "limitReached": false,
+      "isError": false,
+      "message": "A spec está implementada e commitada em `main` (`c0f7323`, sem push), com `./gradlew test` passando. Há um problema no job, porém, que desfaz parte da regra R8.\n\n**O job sobrescreve a data da recusa.** O `ProcessesServiceOrderClosed` grava `closingDate = now()` em toda ordem `CLOSED` a cada execução",
+      "costUsd": 0.7234360999999999,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 42,
+          "outputTokens": 24607,
+          "cacheReadInputTokens": 837236,
+          "cacheCreationInputTokens": 121508,
+          "webSearchRequests": 0,
+          "costUSD": 0.7234360999999999,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 5184,
+          "cacheCreationEphemeral5mInputTokens": 61649,
+          "cacheCreationEphemeral1hInputTokens": 59859,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "turns": 42,
+      "denials": 2,
+      "toolCalls": 59,
+      "tools": {
+        "Bash": 11,
+        "ToolSearch": 2,
+        "mcp__openviking__list": 2,
+        "mcp__openviking__read": 3,
+        "Read": 24,
+        "Skill": 2,
+        "Write": 10,
+        "Edit": 3,
+        "Agent": 2
+      },
+      "failedTestRuns": 0,
+      "sawEvaluation": false,
+      "init": {
+        "version": "2.1.358",
+        "plugins": [
+          "mattpocock-skills",
+          "openviking-memory",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring",
+          "cc-plugin-flag-gate",
+          "cc-plugin-flag",
+          "cc-plugin-verbs"
+        ],
+        "mcp": [
+          {
+            "name": "openviking",
+            "status": "connected",
+            "source": "dynamic"
+          }
+        ]
+      },
+      "timedOut": false,
+      "seconds": 205,
+      "usage": {
+        "input": 42,
+        "cacheWrite": 121508,
+        "cacheRead": 837236,
+        "output": 24607,
+        "total": 983393
+      },
+      "cumulative": {
+        "costUsd": 0.7234360999999999,
+        "usage": {
+          "input": 42,
+          "cacheWrite": 121508,
+          "cacheRead": 837236,
+          "output": 24607,
+          "total": 983393
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "scenario": "D",
+  "repetition": 2,
+  "id": "D-2",
+  "agent": "claude",
+  "phase": "principal",
+  "fingerprint": "91db6bfc74e5",
+  "agentVersion": "2.1.358",
+  "model": "claude-sonnet-5-6",
+  "startedAt": "2026-12-28T03:47:14.850Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": 0.7137838999999999,
+  "tokens": {
+    "input": 50,
+    "cacheWrite": 106716,
+    "cacheRead": 1024004,
+    "output": 26273,
+    "total": 1157043
+  },
+  "toolCalls": 51,
+  "failedTestRuns": 4,
+  "denials": 4,
+  "seconds": 177,
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 15,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 25,
+        "total": 25
+      },
+      "success": true,
+      "failedConventions": [],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "finished": true,
+      "subtype": "success",
+      "limitReached": false,
+      "isError": false,
+      "message": "A spec está implementada no componente `approval` e commitada em `main` (`1c48977`). `./gradlew test` passa.\n\n**O que entrou**\n- `GET /v1/service-orders/{id}`, `POST .../approval` e `POST .../rejection`, com erros `404` e `409` em `problem+json` e a propriedade `code`.\n- O contador `approval.transit",
+      "costUsd": 0.7137838999999999,
+      "usage": {
+        "input": 50,
+        "cacheWrite": 106716,
+        "cacheRead": 1024004,
+        "output": 26273,
+        "total": 1157043
+      },
+      "cumulative": {
+        "costUsd": 0.7137838999999999,
+        "usage": {
+          "input": 50,
+          "cacheWrite": 106716,
+          "cacheRead": 1024004,
+          "output": 26273,
+          "total": 1157043
+        }
+      },
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 50,
+          "outputTokens": 26273,
+          "cacheReadInputTokens": 1024004,
+          "cacheCreationInputTokens": 106716,
+          "webSearchRequests": 0,
+          "costUSD": 0.7137838999999999,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 5667,
+          "cacheCreationEphemeral5mInputTokens": 52207,
+          "cacheCreationEphemeral1hInputTokens": 54509,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "turns": 37,
+      "denials": 4,
+      "toolCalls": 51,
+      "tools": {
+        "Bash": 17,
+        "Skill": 2,
+        "Write": 11,
+        "Edit": 6,
+        "Agent": 2,
+        "Read": 11,
+        "Grep": 2
+      },
+      "failedTestRuns": 4,
+      "sawEvaluation": false,
+      "init": {
+        "version": "2.1.358",
+        "plugins": [
+          "mattpocock-skills",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring",
+          "cc-plugin-flag-gate",
+          "cc-plugin-flag",
+          "cc-plugin-verbs"
+        ],
+        "mcp": []
+      },
+      "timedOut": false,
+      "seconds": 177
+    }
+  ]
+}

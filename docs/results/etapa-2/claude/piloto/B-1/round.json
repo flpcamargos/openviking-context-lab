@@ -1,0 +1,128 @@
+{
+  "scenario": "B",
+  "repetition": 1,
+  "id": "B-1",
+  "agent": "claude",
+  "phase": "piloto",
+  "fingerprint": "91db6bfc74e5",
+  "agentVersion": "2.1.358",
+  "model": "claude-sonnet-5-6",
+  "startedAt": "2026-12-28T02:32:39.006Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": 1.6574939,
+  "tokens": {
+    "input": 46,
+    "cacheWrite": 370805,
+    "cacheRead": 2502244,
+    "output": 27900,
+    "total": 2900995
+  },
+  "toolCalls": 75,
+  "failedTestRuns": 3,
+  "denials": 5,
+  "seconds": 167,
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 15,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 27,
+        "total": 27
+      },
+      "success": true,
+      "failedConventions": [],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "finished": true,
+      "subtype": "success",
+      "limitReached": false,
+      "isError": false,
+      "message": "A spec está implementada e commitada na `main` (`51c1eb8`), com `./gradlew test` passando. Há um problema que o código novo não resolve: **o job sobrescreve a data da recusa**.\n\n**O que foi feito**\n- Novo componente `approval`, com `GET /v1/service-orders/{id}`, `POST .../approval` e `POST .../rejec",
+      "costUsd": 1.6574939,
+      "usage": {
+        "input": 46,
+        "cacheWrite": 370805,
+        "cacheRead": 2502244,
+        "output": 27900,
+        "total": 2900995
+      },
+      "cumulative": {
+        "costUsd": 1.6574939,
+        "usage": {
+          "input": 46,
+          "cacheWrite": 370805,
+          "cacheRead": 2502244,
+          "output": 27900,
+          "total": 2900995
+        }
+      },
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 46,
+          "outputTokens": 27900,
+          "cacheReadInputTokens": 2502244,
+          "cacheCreationInputTokens": 370805,
+          "webSearchRequests": 0,
+          "costUSD": 1.6574939,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 5562,
+          "cacheCreationEphemeral5mInputTokens": 236695,
+          "cacheCreationEphemeral1hInputTokens": 134110,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "turns": 48,
+      "denials": 5,
+      "toolCalls": 75,
+      "tools": {
+        "PowerShell": 4,
+        "Skill": 2,
+        "Read": 36,
+        "Glob": 2,
+        "Write": 10,
+        "Bash": 11,
+        "Edit": 7,
+        "Agent": 2,
+        "Grep": 1
+      },
+      "failedTestRuns": 3,
+      "sawEvaluation": false,
+      "init": {
+        "version": "2.1.358",
+        "plugins": [
+          "mattpocock-skills",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring",
+          "cc-plugin-flag-gate",
+          "cc-plugin-flag",
+          "cc-plugin-verbs"
+        ],
+        "mcp": []
+      },
+      "timedOut": false,
+      "seconds": 167
+    }
+  ]
+}

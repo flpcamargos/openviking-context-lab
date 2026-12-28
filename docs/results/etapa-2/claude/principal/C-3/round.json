@@ -1,0 +1,149 @@
+{
+  "scenario": "C",
+  "repetition": 3,
+  "id": "C-3",
+  "agent": "claude",
+  "phase": "principal",
+  "fingerprint": "91db6bfc74e5",
+  "agentVersion": "2.1.358",
+  "model": "claude-sonnet-5-6",
+  "startedAt": "2026-12-28T04:02:01.329Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": 0.9028679999999999,
+  "tokens": {
+    "input": 56,
+    "cacheWrite": 138320,
+    "cacheRead": 1420735,
+    "output": 30314,
+    "total": 1589425
+  },
+  "toolCalls": 79,
+  "failedTestRuns": 4,
+  "denials": 5,
+  "seconds": 211,
+  "openviking": {
+    "prompts": [
+      {
+        "entries": 8,
+        "tokens": 1583
+      }
+    ],
+    "tokens": 1583,
+    "mcpCalls": 5
+  },
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 14,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 28,
+        "total": 28
+      },
+      "success": true,
+      "failedConventions": [
+        "c13_nomesDosTestesNoPadrao"
+      ],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "finished": true,
+      "subtype": "success",
+      "limitReached": false,
+      "isError": false,
+      "message": "Implementei a spec `docs/specs/aprovacao-ordens.md` inteira, e `./gradlew test` está passando. Fiz dois commits em `main`.\n\n**O que foi feito**\n- Componente novo em `com.orderservice.approval`, com três endpoints: `GET /v1/service-orders/{id}`, `POST .../approval` e `POST .../rejection`.\n- Erros `40",
+      "costUsd": 0.9028679999999999,
+      "usage": {
+        "input": 56,
+        "cacheWrite": 138320,
+        "cacheRead": 1420735,
+        "output": 30314,
+        "total": 1589425
+      },
+      "cumulative": {
+        "costUsd": 0.9028679999999999,
+        "usage": {
+          "input": 56,
+          "cacheWrite": 138320,
+          "cacheRead": 1420735,
+          "output": 30314,
+          "total": 1589425
+        }
+      },
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 56,
+          "outputTokens": 30314,
+          "cacheReadInputTokens": 1420735,
+          "cacheCreationInputTokens": 138320,
+          "webSearchRequests": 0,
+          "costUSD": 0.9028679999999999,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 6272,
+          "cacheCreationEphemeral5mInputTokens": 63825,
+          "cacheCreationEphemeral1hInputTokens": 74495,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "turns": 58,
+      "denials": 5,
+      "toolCalls": 79,
+      "tools": {
+        "Bash": 19,
+        "ToolSearch": 2,
+        "mcp__openviking__list": 2,
+        "mcp__openviking__read": 3,
+        "Read": 28,
+        "Skill": 2,
+        "PowerShell": 1,
+        "Write": 14,
+        "Edit": 5,
+        "Agent": 2,
+        "Grep": 1
+      },
+      "failedTestRuns": 4,
+      "sawEvaluation": false,
+      "init": {
+        "version": "2.1.358",
+        "plugins": [
+          "mattpocock-skills",
+          "openviking-memory",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring",
+          "cc-plugin-flag-gate",
+          "cc-plugin-flag",
+          "cc-plugin-verbs"
+        ],
+        "mcp": [
+          {
+            "name": "openviking",
+            "status": "connected",
+            "source": "dynamic"
+          }
+        ]
+      },
+      "timedOut": false,
+      "seconds": 211
+    }
+  ]
+}

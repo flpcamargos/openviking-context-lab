@@ -1,0 +1,13 @@
+### Ferramentas baixadas ###
+.tools/
+
+### Transcripts e logs das rodadas (grandes e com caminhos da máquina; ficam só nela) ###
+docs/logs/
+
+### IDEs ###
+.idea
+.vscode/
+*.iml
+
+### Local ###
+.env

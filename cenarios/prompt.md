@@ -1,0 +1,1 @@
+Implemente a spec docs/specs/aprovacao-ordens.md por completo. Siga as convenções do projeto. Os seams de teste já estão definidos na spec, e não há ninguém para responder perguntas durante a execução: se tiver uma dúvida, decida e siga. Termine com ./gradlew test passando.

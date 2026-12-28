@@ -1,0 +1,145 @@
+{
+  "scenario": "C",
+  "repetition": 2,
+  "id": "C-2",
+  "agent": "claude",
+  "phase": "principal",
+  "fingerprint": "91db6bfc74e5",
+  "agentVersion": "2.1.358",
+  "model": "claude-sonnet-5-6",
+  "startedAt": "2026-12-28T03:39:06.693Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": 0.8784131,
+  "tokens": {
+    "input": 50,
+    "cacheWrite": 138639,
+    "cacheRead": 1198301,
+    "output": 30635,
+    "total": 1367625
+  },
+  "toolCalls": 64,
+  "failedTestRuns": 4,
+  "denials": 3,
+  "seconds": 207,
+  "openviking": {
+    "prompts": [
+      {
+        "entries": 8,
+        "tokens": 1583
+      }
+    ],
+    "tokens": 1583,
+    "mcpCalls": 4
+  },
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 15,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 27,
+        "total": 27
+      },
+      "success": true,
+      "failedConventions": [],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "finished": true,
+      "subtype": "success",
+      "limitReached": false,
+      "isError": false,
+      "message": "Implementei a spec: dá para consultar, aprovar e recusar uma ordem, e a métrica `approval.transition` conta as transições. O `./gradlew test` passa, e está commitado na `main` (`74f3d91` e `623c1bf`).\n\n**Um problema que você precisa resolver: a data da recusa não sobrevive ao job (R8).** A API grava",
+      "costUsd": 0.8784131,
+      "usage": {
+        "input": 50,
+        "cacheWrite": 138639,
+        "cacheRead": 1198301,
+        "output": 30635,
+        "total": 1367625
+      },
+      "cumulative": {
+        "costUsd": 0.8784131,
+        "usage": {
+          "input": 50,
+          "cacheWrite": 138639,
+          "cacheRead": 1198301,
+          "output": 30635,
+          "total": 1367625
+        }
+      },
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 50,
+          "outputTokens": 30635,
+          "cacheReadInputTokens": 1198301,
+          "cacheCreationInputTokens": 138639,
+          "webSearchRequests": 0,
+          "costUSD": 0.8784131,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 5400,
+          "cacheCreationEphemeral5mInputTokens": 68282,
+          "cacheCreationEphemeral1hInputTokens": 70357,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "turns": 48,
+      "denials": 3,
+      "toolCalls": 64,
+      "tools": {
+        "Bash": 15,
+        "ToolSearch": 2,
+        "mcp__openviking__list": 2,
+        "mcp__openviking__read": 2,
+        "Read": 23,
+        "Skill": 2,
+        "Write": 12,
+        "Edit": 4,
+        "Agent": 2
+      },
+      "failedTestRuns": 4,
+      "sawEvaluation": false,
+      "init": {
+        "version": "2.1.358",
+        "plugins": [
+          "mattpocock-skills",
+          "openviking-memory",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring",
+          "cc-plugin-flag-gate",
+          "cc-plugin-flag",
+          "cc-plugin-verbs"
+        ],
+        "mcp": [
+          {
+            "name": "openviking",
+            "status": "connected",
+            "source": "dynamic"
+          }
+        ]
+      },
+      "timedOut": false,
+      "seconds": 207
+    }
+  ]
+}

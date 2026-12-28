@@ -1,0 +1,69 @@
+{
+  "skippedTest": "testes/java/com/orderservice/service/ServiceOrderServiceTest.java",
+  "rounds": [
+    {
+      "id": "A-1",
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 5,
+        "total": 15
+      },
+      "projectSuite": {
+        "passed": 25,
+        "total": 25
+      }
+    },
+    {
+      "id": "A-2",
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 4,
+        "total": 15
+      },
+      "projectSuite": {
+        "passed": 26,
+        "total": 26
+      }
+    },
+    {
+      "id": "A-3",
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 5,
+        "total": 15
+      },
+      "projectSuite": {
+        "passed": 23,
+        "total": 23
+      }
+    },
+    {
+      "id": "A-4",
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 5,
+        "total": 15
+      },
+      "projectSuite": {
+        "passed": 24,
+        "total": 24
+      }
+    }
+  ]
+}

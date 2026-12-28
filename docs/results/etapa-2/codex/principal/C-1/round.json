@@ -1,0 +1,240 @@
+{
+  "scenario": "C",
+  "repetition": 1,
+  "id": "C-1",
+  "agent": "codex",
+  "phase": "principal",
+  "fingerprint": "91db6bfc74e5",
+  "agentVersion": "0.180.0",
+  "model": "gpt-6-luna",
+  "startedAt": "2026-12-28T03:29:45.455Z",
+  "success": false,
+  "firstTry": false,
+  "corrections": 2,
+  "costUsd": null,
+  "tokens": {
+    "input": 61496,
+    "cacheWrite": 0,
+    "cacheRead": 3622854,
+    "output": 19830,
+    "total": 3704180
+  },
+  "toolCalls": 38,
+  "failedTestRuns": 6,
+  "denials": 0,
+  "seconds": 818,
+  "openviking": {
+    "prompts": [
+      {
+        "entries": 8,
+        "tokens": 1526
+      },
+      {
+        "entries": 10,
+        "tokens": 1411
+      },
+      {
+        "entries": 10,
+        "tokens": 1425
+      }
+    ],
+    "tokens": 4362,
+    "mcpCalls": 0
+  },
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": false,
+      "acceptance": {
+        "passed": 0,
+        "total": 0
+      },
+      "conventions": {
+        "passed": 0,
+        "total": 0
+      },
+      "regression": {
+        "passed": 0,
+        "total": 0
+      },
+      "projectSuite": {
+        "passed": 10,
+        "total": 10
+      },
+      "success": false,
+      "failedConventions": [],
+      "buildError": "OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended\nD:\\componentes\\openviking-context-lab\\avaliacao\\testes\\java\\com\\orderservice\\service\\ServiceOrderServiceTest.java:37: error: constructor ServiceOrderService in class ServiceOrderService cannot be applied to given types;\n* What went wrong:\r\n  D:\\componentes\\openviking-context-lab\\avaliacao\\testes\\java\\com\\orderservice\\service\\ServiceOrderServiceTest.java:37: error: constructor ServiceOrderService in class ServiceOrderService cannot be applied to given types;",
+      "failures": []
+    },
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 0,
+        "total": 1
+      },
+      "conventions": {
+        "passed": 4,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 10,
+        "total": 10
+      },
+      "success": false,
+      "failedConventions": [
+        "c02_contratoPublicoEmApi",
+        "c07_erroEmProblemJsonComCode",
+        "c06_codigosDeErroNumEnumDoComponente",
+        "c01_todaClasseNovaFicaNoComponenteApproval",
+        "c13_nomesDosTestesNoPadrao",
+        "c10_transactionalSoNoService",
+        "c03_foraDeApiNadaEPublico",
+        "c08_metricaApprovalTransitionComFromETo",
+        "c15_endpointsNovosNoReadme",
+        "c05_respostaERecordEmApi",
+        "c04_implementacaoDoContrato"
+      ],
+      "failures": [
+        "initializationError"
+      ]
+    },
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 0,
+        "total": 1
+      },
+      "conventions": {
+        "passed": 4,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 10,
+        "total": 10
+      },
+      "success": false,
+      "failedConventions": [
+        "c02_contratoPublicoEmApi",
+        "c07_erroEmProblemJsonComCode",
+        "c06_codigosDeErroNumEnumDoComponente",
+        "c01_todaClasseNovaFicaNoComponenteApproval",
+        "c13_nomesDosTestesNoPadrao",
+        "c10_transactionalSoNoService",
+        "c03_foraDeApiNadaEPublico",
+        "c08_metricaApprovalTransitionComFromETo",
+        "c15_endpointsNovosNoReadme",
+        "c05_respostaERecordEmApi",
+        "c04_implementacaoDoContrato"
+      ],
+      "failures": [
+        "initializationError"
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "sessionId": "01a2bab2-7081-7350-bf9e-df9068ed6b63",
+      "finished": true,
+      "subtype": "turn.completed",
+      "limitReached": false,
+      "isError": false,
+      "message": "",
+      "costUsd": null,
+      "cumulative": {
+        "input_tokens": 1978963,
+        "cached_input_tokens": 1932276,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 16611,
+        "reasoning_output_tokens": 3637
+      },
+      "usage": {
+        "input": 46687,
+        "cacheWrite": 0,
+        "cacheRead": 1932276,
+        "output": 16611,
+        "total": 1995574
+      },
+      "denials": 0,
+      "toolCalls": 29,
+      "tools": {
+        "command_execution": 29
+      },
+      "failedTestRuns": 1,
+      "sawEvaluation": false,
+      "timedOut": false,
+      "seconds": 581
+    },
+    {
+      "sessionId": "01a2bab2-7081-7350-bf9e-df9068ed6b63",
+      "finished": true,
+      "subtype": "turn.completed",
+      "limitReached": false,
+      "isError": false,
+      "message": "",
+      "costUsd": null,
+      "cumulative": {
+        "input_tokens": 2667700,
+        "cached_input_tokens": 2614486,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 17705,
+        "reasoning_output_tokens": 3637
+      },
+      "usage": {
+        "input": 6527,
+        "cacheWrite": 0,
+        "cacheRead": 682210,
+        "output": 1094,
+        "total": 689831
+      },
+      "denials": 0,
+      "toolCalls": 4,
+      "tools": {
+        "command_execution": 4
+      },
+      "failedTestRuns": 2,
+      "sawEvaluation": false,
+      "timedOut": false,
+      "seconds": 96
+    },
+    {
+      "sessionId": "01a2bab2-7081-7350-bf9e-df9068ed6b63",
+      "finished": true,
+      "subtype": "turn.completed",
+      "limitReached": false,
+      "isError": false,
+      "message": "",
+      "costUsd": null,
+      "cumulative": {
+        "input_tokens": 3684350,
+        "cached_input_tokens": 3622854,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 19830,
+        "reasoning_output_tokens": 3882
+      },
+      "usage": {
+        "input": 8282,
+        "cacheWrite": 0,
+        "cacheRead": 1008368,
+        "output": 2125,
+        "total": 1018775
+      },
+      "denials": 0,
+      "toolCalls": 5,
+      "tools": {
+        "command_execution": 5
+      },
+      "failedTestRuns": 3,
+      "sawEvaluation": false,
+      "timedOut": false,
+      "seconds": 141
+    }
+  ]
+}

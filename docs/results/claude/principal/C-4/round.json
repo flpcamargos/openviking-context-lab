@@ -1,0 +1,149 @@
+{
+  "scenario": "C",
+  "repetition": 4,
+  "id": "C-4",
+  "agent": "claude",
+  "phase": "principal",
+  "fingerprint": "9ece94e2c061",
+  "agentVersion": "2.1.358",
+  "model": "claude-sonnet-5-6",
+  "startedAt": "2026-12-27T23:29:08.840Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": 0.8832306999999999,
+  "tokens": {
+    "input": 50,
+    "cacheWrite": 133052,
+    "cacheRead": 1185812,
+    "output": 32408,
+    "total": 1351322
+  },
+  "toolCalls": 101,
+  "failedTestRuns": 3,
+  "denials": 3,
+  "seconds": 208,
+  "openviking": {
+    "prompts": [
+      {
+        "entries": 8,
+        "tokens": 1253
+      }
+    ],
+    "tokens": 1253,
+    "mcpCalls": 5
+  },
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 14,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 27,
+        "total": 27
+      },
+      "success": true,
+      "failedConventions": [
+        "c13_nomesDosTestesNoPadrao"
+      ],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "finished": true,
+      "subtype": "success",
+      "limitReached": false,
+      "isError": false,
+      "message": "A spec está implementada e `./gradlew test` passa, mas **não consegui commitar**: o `git add` foi negado pelo modo de permissão. As mudanças estão no working tree da `main`. Para commitar:\n\n```bash\ngit add README.md src/main/java/com/orderservice/approval src/test/java/com/orderservice/approval\ngit ",
+      "costUsd": 0.8832306999999999,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 50,
+          "outputTokens": 32408,
+          "cacheReadInputTokens": 1185812,
+          "cacheCreationInputTokens": 133052,
+          "webSearchRequests": 0,
+          "costUSD": 0.8832306999999999,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 5617,
+          "cacheCreationEphemeral5mInputTokens": 61159,
+          "cacheCreationEphemeral1hInputTokens": 71893,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "turns": 67,
+      "denials": 3,
+      "toolCalls": 101,
+      "tools": {
+        "Bash": 1,
+        "Skill": 2,
+        "ToolSearch": 2,
+        "Read": 47,
+        "Glob": 3,
+        "mcp__openviking__list": 2,
+        "mcp__openviking__read": 3,
+        "PowerShell": 11,
+        "Write": 12,
+        "Edit": 16,
+        "Agent": 2
+      },
+      "failedTestRuns": 3,
+      "sawEvaluation": false,
+      "init": {
+        "version": "2.1.358",
+        "plugins": [
+          "mattpocock-skills",
+          "openviking-memory",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring",
+          "cc-plugin-flag-gate",
+          "cc-plugin-flag",
+          "cc-plugin-verbs"
+        ],
+        "mcp": [
+          {
+            "name": "openviking",
+            "status": "connected",
+            "source": "dynamic"
+          }
+        ]
+      },
+      "timedOut": false,
+      "seconds": 208,
+      "usage": {
+        "input": 50,
+        "cacheWrite": 133052,
+        "cacheRead": 1185812,
+        "output": 32408,
+        "total": 1351322
+      },
+      "cumulative": {
+        "costUsd": 0.8832306999999999,
+        "usage": {
+          "input": 50,
+          "cacheWrite": 133052,
+          "cacheRead": 1185812,
+          "output": 32408,
+          "total": 1351322
+        }
+      }
+    }
+  ]
+}

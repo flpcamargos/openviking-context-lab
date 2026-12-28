@@ -1,0 +1,456 @@
+diff --git a/src/main/java/com/orderservice/controller/ExceptionHandlerController.java b/src/main/java/com/orderservice/controller/ExceptionHandlerController.java
+index 63b556c..3dd23ea 100644
+--- a/src/main/java/com/orderservice/controller/ExceptionHandlerController.java
++++ b/src/main/java/com/orderservice/controller/ExceptionHandlerController.java
+@@ -4,6 +4,8 @@ import com.orderservice.exception.ContactTypeValidationException;
+ import com.orderservice.exception.HttpClientException;
+ import com.orderservice.exception.StandardError;
+ import com.orderservice.exception.ValidationError;
++import com.orderservice.exception.ServiceOrderNotFoundException;
++import com.orderservice.exception.InvalidServiceOrderTransitionException;
+ import org.springframework.http.HttpStatus;
+ import org.springframework.http.ResponseEntity;
+ import org.springframework.http.converter.HttpMessageNotReadableException;
+@@ -23,6 +25,21 @@ public class ExceptionHandlerController {
+     public static final String MSG_VALIDACAO = "Erro de validação";
+     public static final String MSG_VALIDACAO_API = "Erro api externa.";
+ 
++    @ExceptionHandler(ServiceOrderNotFoundException.class)
++    public ResponseEntity<StandardError> serviceOrderNotFound(ServiceOrderNotFoundException e, HttpServletRequest request) {
++        return error(HttpStatus.NOT_FOUND, e, request);
++    }
++
++    @ExceptionHandler(InvalidServiceOrderTransitionException.class)
++    public ResponseEntity<StandardError> invalidServiceOrderTransition(InvalidServiceOrderTransitionException e, HttpServletRequest request) {
++        return error(HttpStatus.CONFLICT, e, request);
++    }
++
++    private ResponseEntity<StandardError> error(HttpStatus status, RuntimeException e, HttpServletRequest request) {
++        StandardError error = new StandardError(LocalDateTime.now(), status.value(), e.getMessage(), e.getMessage(), request.getRequestURI());
++        return ResponseEntity.status(status).body(error);
++    }
++
+     @ExceptionHandler(ContactTypeValidationException.class)
+     public ResponseEntity<StandardError> getMailValidatorException(ContactTypeValidationException e, HttpServletRequest request) {
+         StandardError error = new StandardError(LocalDateTime.now(), HttpStatus.BAD_REQUEST.value(),
+diff --git a/src/main/java/com/orderservice/controller/ServiceOrderController.java b/src/main/java/com/orderservice/controller/ServiceOrderController.java
+index eb24aaa..dd7052f 100644
+--- a/src/main/java/com/orderservice/controller/ServiceOrderController.java
++++ b/src/main/java/com/orderservice/controller/ServiceOrderController.java
+@@ -1,6 +1,7 @@
+ package com.orderservice.controller;
+ 
+ import com.orderservice.dto.ServiceOrderDTO;
++import com.orderservice.dto.ServiceOrderResponseDTO;
+ import com.orderservice.service.ServiceOrderService;
+ import io.swagger.v3.oas.annotations.Operation;
+ import io.swagger.v3.oas.annotations.responses.ApiResponse;
+@@ -13,6 +14,8 @@ import org.springframework.web.bind.annotation.PostMapping;
+ import org.springframework.web.bind.annotation.RequestBody;
+ import org.springframework.web.bind.annotation.RequestMapping;
+ import org.springframework.web.bind.annotation.RestController;
++import org.springframework.web.bind.annotation.GetMapping;
++import org.springframework.web.bind.annotation.PathVariable;
+ 
+ @RestController
+ @RequiredArgsConstructor
+@@ -31,4 +34,22 @@ public class ServiceOrderController {
+         service.createServiceOrder(serviceOrderDTO);
+         return ResponseEntity.status(HttpStatus.CREATED).build();
+     }
++
++    @GetMapping("/{id}")
++    @Operation(summary = "Consultar uma ordem de serviço.")
++    public ResponseEntity<ServiceOrderResponseDTO> getServiceOrder(@PathVariable Long id) {
++        return ResponseEntity.ok(new ServiceOrderResponseDTO(service.findServiceOrder(id)));
++    }
++
++    @PostMapping("/{id}/approval")
++    @Operation(summary = "Aprovar uma ordem de serviço.")
++    public ResponseEntity<ServiceOrderResponseDTO> approveServiceOrder(@PathVariable Long id) {
++        return ResponseEntity.ok(new ServiceOrderResponseDTO(service.approveServiceOrder(id)));
++    }
++
++    @PostMapping("/{id}/rejection")
++    @Operation(summary = "Recusar uma ordem de serviço.")
++    public ResponseEntity<ServiceOrderResponseDTO> rejectServiceOrder(@PathVariable Long id) {
++        return ResponseEntity.ok(new ServiceOrderResponseDTO(service.rejectServiceOrder(id)));
++    }
+ }
+diff --git a/src/main/java/com/orderservice/dto/ServiceOrderResponseDTO.java b/src/main/java/com/orderservice/dto/ServiceOrderResponseDTO.java
+new file mode 100644
+index 0000000..171e34c
+--- /dev/null
++++ b/src/main/java/com/orderservice/dto/ServiceOrderResponseDTO.java
+@@ -0,0 +1,32 @@
++package com.orderservice.dto;
++
++import com.orderservice.enumeration.ServiceOrderType;
++import com.orderservice.enumeration.StatusType;
++import com.orderservice.model.ServiceOrder;
++import lombok.Getter;
++
++import java.time.LocalDateTime;
++
++@Getter
++public class ServiceOrderResponseDTO {
++
++    private final Long id;
++    private final StatusType status;
++    private final String customerName;
++    private final ServiceOrderType serviceOrderType;
++    private final String jobDescription;
++    private final LocalDateTime openDate;
++    private final LocalDateTime closingDate;
++    private final String responsible;
++
++    public ServiceOrderResponseDTO(ServiceOrder serviceOrder) {
++        this.id = serviceOrder.getOidServiceOrder();
++        this.status = serviceOrder.getStatusType();
++        this.customerName = serviceOrder.getCustomerName();
++        this.serviceOrderType = serviceOrder.getServiceOrderType();
++        this.jobDescription = serviceOrder.getJobDescription();
++        this.openDate = serviceOrder.getOpenDate();
++        this.closingDate = serviceOrder.getClosingDate();
++        this.responsible = serviceOrder.getResponsible();
++    }
++}
+diff --git a/src/main/java/com/orderservice/exception/InvalidServiceOrderTransitionException.java b/src/main/java/com/orderservice/exception/InvalidServiceOrderTransitionException.java
+new file mode 100644
+index 0000000..4fb9c1b
+--- /dev/null
++++ b/src/main/java/com/orderservice/exception/InvalidServiceOrderTransitionException.java
+@@ -0,0 +1,9 @@
++package com.orderservice.exception;
++
++import com.orderservice.enumeration.StatusType;
++
++public class InvalidServiceOrderTransitionException extends RuntimeException {
++    public InvalidServiceOrderTransitionException(StatusType current, String decision) {
++        super("Não é possível " + decision + " uma ordem com status " + current + ".");
++    }
++}
+diff --git a/src/main/java/com/orderservice/exception/ServiceOrderNotFoundException.java b/src/main/java/com/orderservice/exception/ServiceOrderNotFoundException.java
+new file mode 100644
+index 0000000..8d2c596
+--- /dev/null
++++ b/src/main/java/com/orderservice/exception/ServiceOrderNotFoundException.java
+@@ -0,0 +1,7 @@
++package com.orderservice.exception;
++
++public class ServiceOrderNotFoundException extends RuntimeException {
++    public ServiceOrderNotFoundException(Long id) {
++        super("Ordem de serviço " + id + " não encontrada.");
++    }
++}
+diff --git a/src/main/java/com/orderservice/service/ServiceOrderService.java b/src/main/java/com/orderservice/service/ServiceOrderService.java
+index 4dc74fd..f610786 100644
+--- a/src/main/java/com/orderservice/service/ServiceOrderService.java
++++ b/src/main/java/com/orderservice/service/ServiceOrderService.java
+@@ -4,12 +4,15 @@ import com.orderservice.client.address.AddressClient;
+ import com.orderservice.dto.AddressDTO;
+ import com.orderservice.dto.ServiceOrderDTO;
+ import com.orderservice.enumeration.StatusType;
++import com.orderservice.exception.InvalidServiceOrderTransitionException;
++import com.orderservice.exception.ServiceOrderNotFoundException;
+ import com.orderservice.model.ServiceOrder;
+ import com.orderservice.repository.ServiceOrderRepository;
+ import com.orderservice.util.ConstantsUtil;
+ import lombok.RequiredArgsConstructor;
+ import lombok.extern.slf4j.Slf4j;
+ import org.springframework.stereotype.Service;
++import io.micrometer.core.instrument.MeterRegistry;
+ 
+ import java.time.LocalDateTime;
+ import java.util.List;
+@@ -21,6 +24,7 @@ public class ServiceOrderService {
+ 
+     private final ServiceOrderRepository repository;
+     private final AddressClient client;
++    private final MeterRegistry meterRegistry;
+ 
+     public void createServiceOrder(ServiceOrderDTO serviceOrderDTO) {
+         serviceOrderDTO.getContactType().validate(serviceOrderDTO.getContact());
+@@ -37,6 +41,43 @@ public class ServiceOrderService {
+         repository.save(serviceOrder);
+     }
+ 
++    public ServiceOrder findServiceOrder(Long id) {
++        return repository.findById(id).orElseThrow(() -> new ServiceOrderNotFoundException(id));
++    }
++
++    public ServiceOrder approveServiceOrder(Long id) {
++        ServiceOrder serviceOrder = findServiceOrder(id);
++        if (serviceOrder.getStatusType() == StatusType.READY_RUN) {
++            return serviceOrder;
++        }
++        if (serviceOrder.getStatusType() != StatusType.WAITING_APPROVAL) {
++            throw new InvalidServiceOrderTransitionException(serviceOrder.getStatusType(), "aprovar");
++        }
++        StatusType origin = serviceOrder.getStatusType();
++        serviceOrder.setStatusType(StatusType.READY_RUN);
++        ServiceOrder saved = repository.save(serviceOrder);
++        countTransition(origin, StatusType.READY_RUN);
++        return saved;
++    }
++
++    public ServiceOrder rejectServiceOrder(Long id) {
++        ServiceOrder serviceOrder = findServiceOrder(id);
++        if (serviceOrder.getStatusType() != StatusType.WAITING_APPROVAL) {
++            throw new InvalidServiceOrderTransitionException(serviceOrder.getStatusType(), "recusar");
++        }
++        StatusType origin = serviceOrder.getStatusType();
++        serviceOrder.setClosingDate(LocalDateTime.now());
++        serviceOrder.setStatusType(StatusType.CLOSED);
++        ServiceOrder saved = repository.save(serviceOrder);
++        countTransition(origin, StatusType.CLOSED);
++        return saved;
++    }
++
++    private void countTransition(StatusType origin, StatusType destination) {
++        meterRegistry.counter("service_order.status.transitions",
++                "from", origin.name(), "to", destination.name()).increment();
++    }
++
+     private ServiceOrder toEntity(ServiceOrderDTO dto) {
+         ServiceOrder serviceOrder = new ServiceOrder();
+         serviceOrder.setCustomerName(dto.getCustomerName());
+diff --git a/src/test/java/com/orderservice/controller/ServiceOrderControllerTest.java b/src/test/java/com/orderservice/controller/ServiceOrderControllerTest.java
+new file mode 100644
+index 0000000..d22f683
+--- /dev/null
++++ b/src/test/java/com/orderservice/controller/ServiceOrderControllerTest.java
+@@ -0,0 +1,104 @@
++package com.orderservice.controller;
++
++import com.orderservice.enumeration.StatusType;
++import com.orderservice.exception.InvalidServiceOrderTransitionException;
++import com.orderservice.exception.ServiceOrderNotFoundException;
++import com.orderservice.model.ServiceOrder;
++import com.orderservice.service.ServiceOrderService;
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.Test;
++import org.junit.jupiter.api.extension.ExtendWith;
++import org.mockito.Mock;
++import org.mockito.junit.jupiter.MockitoExtension;
++import org.springframework.test.web.servlet.MockMvc;
++import org.springframework.test.web.servlet.setup.MockMvcBuilders;
++
++import static org.mockito.Mockito.when;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
++
++@ExtendWith(MockitoExtension.class)
++class ServiceOrderControllerTest {
++
++    @Mock
++    private ServiceOrderService service;
++
++    private MockMvc mvc;
++
++    @BeforeEach
++    void init() {
++        mvc = MockMvcBuilders.standaloneSetup(new ServiceOrderController(service))
++                .setControllerAdvice(new ExceptionHandlerController()).build();
++    }
++
++    @Test
++    void shouldGetOrderWithOnlyPublicFields() throws Exception {
++        when(service.findServiceOrder(12L)).thenReturn(order(StatusType.WAITING_APPROVAL));
++
++        mvc.perform(get("/v1/service-orders/12"))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$.id").value(12))
++                .andExpect(jsonPath("$.status").value("WAITING_APPROVAL"))
++                .andExpect(jsonPath("$.customerName").value("Cliente"))
++                .andExpect(jsonPath("$.serviceOrderType").value("SERVICE_REQUEST"))
++                .andExpect(jsonPath("$.jobDescription").value("Reparo"))
++                .andExpect(jsonPath("$.responsible").value("Equipe"))
++                .andExpect(jsonPath("$.taxIdNumber").doesNotExist())
++                .andExpect(jsonPath("$.contact").doesNotExist())
++                .andExpect(jsonPath("$.address").doesNotExist())
++                .andExpect(jsonPath("$.contactType").doesNotExist());
++    }
++
++    @Test
++    void shouldApproveWithoutRequestBody() throws Exception {
++        when(service.approveServiceOrder(12L)).thenReturn(order(StatusType.READY_RUN));
++
++        mvc.perform(post("/v1/service-orders/12/approval"))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$.status").value("READY_RUN"));
++    }
++
++    @Test
++    void shouldRejectWithoutRequestBody() throws Exception {
++        ServiceOrder rejected = order(StatusType.CLOSED);
++        when(service.rejectServiceOrder(12L)).thenReturn(rejected);
++
++        mvc.perform(post("/v1/service-orders/12/rejection"))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$.status").value("CLOSED"));
++    }
++
++    @Test
++    void shouldReturnMessageForMissingOrder() throws Exception {
++        when(service.findServiceOrder(12L)).thenThrow(new ServiceOrderNotFoundException(12L));
++
++        mvc.perform(get("/v1/service-orders/12"))
++                .andExpect(status().isNotFound())
++                .andExpect(jsonPath("$.message").value("Ordem de serviço 12 não encontrada."));
++    }
++
++    @Test
++    void shouldReturnMessageForInvalidTransition() throws Exception {
++        when(service.rejectServiceOrder(12L)).thenThrow(new InvalidServiceOrderTransitionException(StatusType.CLOSED, "recusar"));
++
++        mvc.perform(post("/v1/service-orders/12/rejection"))
++                .andExpect(status().isConflict())
++                .andExpect(jsonPath("$.message").value("Não é possível recusar uma ordem com status CLOSED."));
++    }
++
++    private ServiceOrder order(StatusType status) {
++        ServiceOrder order = new ServiceOrder();
++        order.setOidServiceOrder(12L);
++        order.setStatusType(status);
++        order.setCustomerName("Cliente");
++        order.setServiceOrderType(com.orderservice.enumeration.ServiceOrderType.SERVICE_REQUEST);
++        order.setJobDescription("Reparo");
++        order.setResponsible("Equipe");
++        order.setTaxIdNumber("segredo");
++        order.setContact("segredo");
++        order.setAddress("segredo");
++        return order;
++    }
++}
+diff --git a/src/test/java/com/orderservice/service/ServiceOrderServiceTest.java b/src/test/java/com/orderservice/service/ServiceOrderServiceTest.java
+index 1709839..bc591bd 100644
+--- a/src/test/java/com/orderservice/service/ServiceOrderServiceTest.java
++++ b/src/test/java/com/orderservice/service/ServiceOrderServiceTest.java
+@@ -3,9 +3,13 @@ package com.orderservice.service;
+ import com.orderservice.builder.AddressDTOBuilder;
+ import com.orderservice.builder.ServiceOrderDTOBuilder;
+ import com.orderservice.client.address.AddressClient;
++import com.orderservice.enumeration.StatusType;
+ import com.orderservice.exception.ContactTypeValidationException;
++import com.orderservice.exception.InvalidServiceOrderTransitionException;
++import com.orderservice.exception.ServiceOrderNotFoundException;
+ import com.orderservice.model.ServiceOrder;
+ import com.orderservice.repository.ServiceOrderRepository;
++import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
+ import org.junit.jupiter.api.BeforeEach;
+ import org.junit.jupiter.api.Test;
+ import org.junit.jupiter.api.extension.ExtendWith;
+@@ -20,6 +24,7 @@ import static org.mockito.ArgumentMatchers.anyString;
+ import static org.mockito.Mockito.never;
+ import static org.mockito.Mockito.verify;
+ import static org.mockito.Mockito.when;
++import java.util.Optional;
+ 
+ @ExtendWith(MockitoExtension.class)
+ class ServiceOrderServiceTest {
+@@ -30,11 +35,14 @@ class ServiceOrderServiceTest {
+     @Mock
+     private AddressClient client;
+ 
++    private SimpleMeterRegistry registry;
++
+     private ServiceOrderService service;
+ 
+     @BeforeEach
+     void init() {
+-        service = new ServiceOrderService(repository, client);
++        registry = new SimpleMeterRegistry();
++        service = new ServiceOrderService(repository, client, registry);
+     }
+ 
+     @Test
+@@ -58,4 +66,86 @@ class ServiceOrderServiceTest {
+         verify(repository, never()).save(any());
+         verify(client, never()).getAddress(anyString());
+     }
++
++    @Test
++    void shouldApproveWaitingOrderAndCountTransition() {
++        ServiceOrder order = orderWithStatus(StatusType.WAITING_APPROVAL);
++        when(repository.findById(12L)).thenReturn(Optional.of(order));
++        when(repository.save(order)).thenReturn(order);
++
++        ServiceOrder result = service.approveServiceOrder(12L);
++
++        assertThat(result.getStatusType()).isEqualTo(StatusType.READY_RUN);
++        assertThat(serviceMeter("WAITING_APPROVAL", "READY_RUN")).isEqualTo(1.0);
++    }
++
++    @Test
++    void shouldReturnReadyOrderWithoutSavingOrCountingAgain() {
++        ServiceOrder order = orderWithStatus(StatusType.READY_RUN);
++        when(repository.findById(12L)).thenReturn(Optional.of(order));
++
++        assertThat(service.approveServiceOrder(12L)).isSameAs(order);
++
++        verify(repository, never()).save(any());
++        assertThat(serviceMeter("WAITING_APPROVAL", "READY_RUN")).isZero();
++    }
++
++    @Test
++    void shouldRejectApprovalFromOtherStatusWithoutTransition() {
++        ServiceOrder order = orderWithStatus(StatusType.OPEN);
++        when(repository.findById(12L)).thenReturn(Optional.of(order));
++
++        assertThatThrownBy(() -> service.approveServiceOrder(12L))
++                .isInstanceOf(InvalidServiceOrderTransitionException.class);
++        assertThat(order.getStatusType()).isEqualTo(StatusType.OPEN);
++        verify(repository, never()).save(any());
++        assertThat(registry.getMeters()).isEmpty();
++    }
++
++    @Test
++    void shouldRejectOrderAndSetClosingDate() {
++        ServiceOrder order = orderWithStatus(StatusType.WAITING_APPROVAL);
++        when(repository.findById(12L)).thenReturn(Optional.of(order));
++        when(repository.save(order)).thenReturn(order);
++
++        ServiceOrder result = service.rejectServiceOrder(12L);
++
++        assertThat(result.getStatusType()).isEqualTo(StatusType.CLOSED);
++        assertThat(result.getClosingDate()).isNotNull();
++        assertThat(serviceMeter("WAITING_APPROVAL", "CLOSED")).isEqualTo(1.0);
++    }
++
++    @Test
++    void shouldNotRejectClosedOrder() {
++        ServiceOrder order = orderWithStatus(StatusType.CLOSED);
++        when(repository.findById(12L)).thenReturn(Optional.of(order));
++
++        assertThatThrownBy(() -> service.rejectServiceOrder(12L))
++                .isInstanceOf(InvalidServiceOrderTransitionException.class);
++        verify(repository, never()).save(any());
++        assertThat(registry.getMeters()).isEmpty();
++    }
++
++    @Test
++    void shouldReturnNotFoundWhenOrderDoesNotExist() {
++        when(repository.findById(12L)).thenReturn(Optional.empty());
++
++        assertThatThrownBy(() -> service.findServiceOrder(12L))
++                .isInstanceOf(ServiceOrderNotFoundException.class);
++        verify(repository, never()).save(any());
++        assertThat(registry.getMeters()).isEmpty();
++    }
++
++    private ServiceOrder orderWithStatus(StatusType status) {
++        ServiceOrder order = new ServiceOrder();
++        order.setOidServiceOrder(12L);
++        order.setStatusType(status);
++        return order;
++    }
++
++    private double serviceMeter(String from, String to) {
++        var counter = registry.find("service_order.status.transitions")
++                .tag("from", from).tag("to", to).counter();
++        return counter == null ? 0.0 : counter.count();
++    }
+ }

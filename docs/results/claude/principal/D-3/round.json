@@ -1,0 +1,128 @@
+{
+  "scenario": "D",
+  "repetition": 3,
+  "id": "D-3",
+  "agent": "claude",
+  "phase": "principal",
+  "fingerprint": "9ece94e2c061",
+  "agentVersion": "2.1.358",
+  "model": "claude-sonnet-5-6",
+  "startedAt": "2026-12-27T23:22:45.549Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": 0.6988191000000001,
+  "tokens": {
+    "input": 48,
+    "cacheWrite": 101079,
+    "cacheRead": 930316,
+    "output": 27671,
+    "total": 1059114
+  },
+  "toolCalls": 73,
+  "failedTestRuns": 2,
+  "denials": 4,
+  "seconds": 183,
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 15,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 25,
+        "total": 25
+      },
+      "success": true,
+      "failedConventions": [],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "finished": true,
+      "subtype": "success",
+      "limitReached": false,
+      "isError": false,
+      "message": "A spec está implementada e o `./gradlew test` passa. O trabalho está em dois commits na `main` (`cb113a2` e `6427569`), sem push. Há um problema com a R8: **o job existente apaga a data da recusa**.\n\n**O que foi feito**\n- Componente `approval` com `GET /v1/service-orders/{id}`, `POST .../approval` e",
+      "costUsd": 0.6988191000000001,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 48,
+          "outputTokens": 27671,
+          "cacheReadInputTokens": 930316,
+          "cacheCreationInputTokens": 101079,
+          "webSearchRequests": 0,
+          "costUSD": 0.6988191000000001,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 5684,
+          "cacheCreationEphemeral5mInputTokens": 50223,
+          "cacheCreationEphemeral1hInputTokens": 50856,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "turns": 48,
+      "denials": 4,
+      "toolCalls": 73,
+      "tools": {
+        "Bash": 15,
+        "Skill": 2,
+        "Read": 33,
+        "Write": 11,
+        "Edit": 5,
+        "Agent": 2,
+        "PowerShell": 1,
+        "Glob": 1,
+        "Grep": 3
+      },
+      "failedTestRuns": 2,
+      "sawEvaluation": false,
+      "init": {
+        "version": "2.1.358",
+        "plugins": [
+          "mattpocock-skills",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring",
+          "cc-plugin-flag-gate",
+          "cc-plugin-flag",
+          "cc-plugin-verbs"
+        ],
+        "mcp": []
+      },
+      "timedOut": false,
+      "seconds": 183,
+      "usage": {
+        "input": 48,
+        "cacheWrite": 101079,
+        "cacheRead": 930316,
+        "output": 27671,
+        "total": 1059114
+      },
+      "cumulative": {
+        "costUsd": 0.6988191000000001,
+        "usage": {
+          "input": 48,
+          "cacheWrite": 101079,
+          "cacheRead": 930316,
+          "output": 27671,
+          "total": 1059114
+        }
+      }
+    }
+  ]
+}

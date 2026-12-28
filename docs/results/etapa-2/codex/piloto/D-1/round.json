@@ -1,0 +1,88 @@
+{
+  "scenario": "D",
+  "repetition": 1,
+  "id": "D-1",
+  "agent": "codex",
+  "phase": "piloto",
+  "fingerprint": "91db6bfc74e5",
+  "agentVersion": "0.180.0",
+  "model": "gpt-6-luna",
+  "startedAt": "2026-12-28T02:52:32.207Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": null,
+  "tokens": {
+    "input": 38222,
+    "cacheWrite": 0,
+    "cacheRead": 1730529,
+    "output": 15867,
+    "total": 1784618
+  },
+  "toolCalls": 42,
+  "failedTestRuns": 2,
+  "denials": 0,
+  "seconds": 809,
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 15,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 15,
+        "total": 15
+      },
+      "success": true,
+      "failedConventions": [],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "sessionId": "01a2ba90-5b00-7dc3-b128-fe1d7d76309d",
+      "finished": true,
+      "subtype": "turn.completed",
+      "limitReached": false,
+      "isError": false,
+      "message": "",
+      "costUsd": null,
+      "cumulative": {
+        "input_tokens": 1768751,
+        "cached_input_tokens": 1730529,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 15867,
+        "reasoning_output_tokens": 3876
+      },
+      "usage": {
+        "input": 38222,
+        "cacheWrite": 0,
+        "cacheRead": 1730529,
+        "output": 15867,
+        "total": 1784618
+      },
+      "denials": 0,
+      "toolCalls": 42,
+      "tools": {
+        "command_execution": 22,
+        "file_change": 13,
+        "collab_tool_call": 5,
+        "sub_agent_activity": 2
+      },
+      "failedTestRuns": 2,
+      "sawEvaluation": false,
+      "timedOut": false,
+      "seconds": 809
+    }
+  ]
+}

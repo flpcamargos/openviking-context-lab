@@ -1,0 +1,127 @@
+{
+  "scenario": "B",
+  "repetition": 3,
+  "id": "B-3",
+  "agent": "claude",
+  "phase": "principal",
+  "fingerprint": "91db6bfc74e5",
+  "agentVersion": "2.1.358",
+  "model": "claude-sonnet-5-6",
+  "startedAt": "2026-12-28T03:50:31.156Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": 1.7333193000000002,
+  "tokens": {
+    "input": 52,
+    "cacheWrite": 366246,
+    "cacheRead": 2991623,
+    "output": 30272,
+    "total": 3388193
+  },
+  "toolCalls": 76,
+  "failedTestRuns": 1,
+  "denials": 3,
+  "seconds": 204,
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 15,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 29,
+        "total": 29
+      },
+      "success": true,
+      "failedConventions": [],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "finished": true,
+      "subtype": "success",
+      "limitReached": false,
+      "isError": false,
+      "message": "A spec está implementada e `./gradlew test` passa. O commit é o `1ad4413`, direto na `main`, que era a branch atual.\n\n**Um problema que você precisa decidir: a data da recusa se perde (R8).** A recusa grava o momento certo em `closingDate`. Mas o `ProcessesServiceOrderClosed`, que já existia, regrav",
+      "costUsd": 1.7333193000000002,
+      "usage": {
+        "input": 52,
+        "cacheWrite": 366246,
+        "cacheRead": 2991623,
+        "output": 30272,
+        "total": 3388193
+      },
+      "cumulative": {
+        "costUsd": 1.7333193000000002,
+        "usage": {
+          "input": 52,
+          "cacheWrite": 366246,
+          "cacheRead": 2991623,
+          "output": 30272,
+          "total": 3388193
+        }
+      },
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 52,
+          "outputTokens": 30272,
+          "cacheReadInputTokens": 2991623,
+          "cacheCreationInputTokens": 366246,
+          "webSearchRequests": 0,
+          "costUSD": 1.7333193000000002,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 6872,
+          "cacheCreationEphemeral5mInputTokens": 222434,
+          "cacheCreationEphemeral1hInputTokens": 143812,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "turns": 63,
+      "denials": 3,
+      "toolCalls": 76,
+      "tools": {
+        "Bash": 13,
+        "Glob": 2,
+        "Read": 25,
+        "Skill": 2,
+        "Grep": 4,
+        "Write": 10,
+        "Edit": 18,
+        "Agent": 2
+      },
+      "failedTestRuns": 1,
+      "sawEvaluation": false,
+      "init": {
+        "version": "2.1.358",
+        "plugins": [
+          "mattpocock-skills",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring",
+          "cc-plugin-flag-gate",
+          "cc-plugin-flag",
+          "cc-plugin-verbs"
+        ],
+        "mcp": []
+      },
+      "timedOut": false,
+      "seconds": 204
+    }
+  ]
+}

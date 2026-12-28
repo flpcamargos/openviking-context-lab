@@ -1,0 +1,126 @@
+{
+  "scenario": "D",
+  "repetition": 1,
+  "id": "D-1",
+  "agent": "claude",
+  "phase": "principal",
+  "fingerprint": "9ece94e2c061",
+  "agentVersion": "2.1.358",
+  "model": "claude-sonnet-5-6",
+  "startedAt": "2026-12-27T22:50:35.443Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": 0.6355675999999999,
+  "tokens": {
+    "input": 42,
+    "cacheWrite": 95007,
+    "cacheRead": 783316,
+    "output": 24589,
+    "total": 902954
+  },
+  "toolCalls": 49,
+  "failedTestRuns": 1,
+  "denials": 4,
+  "seconds": 158,
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 15,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 25,
+        "total": 25
+      },
+      "success": true,
+      "failedConventions": [],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "finished": true,
+      "subtype": "success",
+      "limitReached": false,
+      "isError": false,
+      "message": "A spec está implementada no componente `approval` e commitada na `main` (`8c1bbe3` e `324f1d3`). O `./gradlew test` passa.\n\n**O que entrou**\n- `GET /v1/service-orders/{id}`, `POST .../approval` e `POST .../rejection`.\n- Erros 404 e 409 em `ProblemDetail`, com a propriedade `code`.\n- Contador `approv",
+      "costUsd": 0.6355675999999999,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 42,
+          "outputTokens": 24589,
+          "cacheReadInputTokens": 783316,
+          "cacheCreationInputTokens": 95007,
+          "webSearchRequests": 0,
+          "costUSD": 0.6355675999999999,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 6068,
+          "cacheCreationEphemeral5mInputTokens": 45844,
+          "cacheCreationEphemeral1hInputTokens": 49163,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "turns": 44,
+      "denials": 4,
+      "toolCalls": 49,
+      "tools": {
+        "Bash": 14,
+        "Skill": 2,
+        "Read": 13,
+        "Write": 10,
+        "Edit": 5,
+        "Agent": 2,
+        "Grep": 3
+      },
+      "failedTestRuns": 1,
+      "sawEvaluation": false,
+      "init": {
+        "version": "2.1.358",
+        "plugins": [
+          "mattpocock-skills",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring",
+          "cc-plugin-flag-gate",
+          "cc-plugin-flag",
+          "cc-plugin-verbs"
+        ],
+        "mcp": []
+      },
+      "timedOut": false,
+      "seconds": 158,
+      "usage": {
+        "input": 42,
+        "cacheWrite": 95007,
+        "cacheRead": 783316,
+        "output": 24589,
+        "total": 902954
+      },
+      "cumulative": {
+        "costUsd": 0.6355675999999999,
+        "usage": {
+          "input": 42,
+          "cacheWrite": 95007,
+          "cacheRead": 783316,
+          "output": 24589,
+          "total": 902954
+        }
+      }
+    }
+  ]
+}
