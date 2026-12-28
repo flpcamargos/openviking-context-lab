@@ -5,7 +5,11 @@ import path from "node:path";
 import { CLAUDE, CODEX, CODEX_DOC_BYTES, FROZEN, MAX_CORRECTIONS, PINS, ROOT, STAGE } from "./config.mjs";
 
 const SHARED = ["cenarios", "docs/specs", "avaliacao", "openviking"];
-const INPUTS = STAGE === "2" ? ["etapa-2/contexto", "etapa-2/agents-openviking.md", ...SHARED] : ["contexto", ...SHARED];
+const INPUTS = [...{
+  1: ["contexto"],
+  2: ["etapa-2/contexto", "etapa-2/agents-openviking.md"],
+  3: ["etapa-2/contexto", "etapa-3/agents-docs.md"],
+}[STAGE], ...SHARED];
 
 export function listFiles(dir) {
   if (statSync(dir).isFile()) return [dir];
@@ -29,7 +33,7 @@ export function currentInputs() {
     claude: CLAUDE,
     maxCorrections: MAX_CORRECTIONS,
     // A etapa 1 foi congelada sem estes campos, e acrescentá-los mudaria a impressão digital dela
-    ...(STAGE === "2" && { codex: CODEX, codexDocBytes: CODEX_DOC_BYTES }),
+    ...(STAGE !== "1" && { codex: CODEX, codexDocBytes: CODEX_DOC_BYTES }),
   };
 }
 

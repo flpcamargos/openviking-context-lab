@@ -9,6 +9,7 @@ docs/
 ├── README.md                    # este arquivo
 ├── results-summary.csv          # as rodadas da etapa 1, uma por linha
 ├── results-summary-etapa-2.csv  # as rodadas da etapa 2, com as mesmas colunas
+├── results-summary-etapa-3.csv  # as rodadas do cenário F
 ├── specs/aprovacao-ordens.md    # a spec que o agente implementa
 ├── results/
 │   ├── claude/
@@ -20,13 +21,15 @@ docs/
 │   ├── codex/                   # os mesmos arquivos, com 3 rodadas por cenário em principal/
 │   │   └── piloto/              # 1 rodada por cenário; inválido, só registro (evidência 03)
 │   ├── ingestao-openviking.json # tempo e tokens para indexar a pasta contexto/
-│   └── etapa-2/                 # a mesma estrutura, com o contexto grande e 5 rodadas por cenário nos dois agentes
+│   ├── etapa-2/                 # a mesma estrutura, com o contexto grande e 5 rodadas por cenário nos dois agentes
+│   └── etapa-3/                 # o cenário F; a análise dele junta as rodadas da etapa 2
 ├── evidence/
 │   ├── 01-openviking-leu-quase-tudo.md
 │   ├── 02-primeira-entrega-sem-contexto.md
 │   ├── 03-erros-de-medicao.md
 │   ├── 04-codex-nao-abriu-o-contexto.md
-│   └── 05-instrucao-e-contexto-grande.md
+│   ├── 05-instrucao-e-contexto-grande.md
+│   └── 06-pasta-comum-no-lugar-do-servidor.md
 └── logs/                        # transcripts e logs da avaliação (~15 MB); fora do git, só na máquina local
 ```
 
@@ -37,7 +40,7 @@ Números com ponto decimal, separador vírgula. Inclui o piloto: filtre por `pha
 | Coluna | Significado |
 |---|---|
 | `agent`, `phase` | `claude` ou `codex`; `piloto` ou `principal` |
-| `scenario`, `repetition` | cenário (A a D na etapa 1, B a E na etapa 2) e número da rodada |
+| `scenario`, `repetition` | cenário (A a D na etapa 1, B a E na etapa 2, F na etapa 3) e número da rodada |
 | `success` | a última entrega passou na aceitação, na regressão e na suíte do projeto |
 | `first_try`, `corrections` | passou sem correção; quantas correções recebeu (até 2) |
 | `acceptance` | testes de aceitação da última entrega |
@@ -68,6 +71,7 @@ Números com ponto decimal, separador vírgula. Inclui o piloto: filtre por `pha
 10. **Réplica com o Codex:** a forma de entregar passou a pesar muito. O `AGENTS.md` funcionou, e com o OpenViking o agente não abriu nenhum documento ([evidência](evidence/04-codex-nao-abriu-o-contexto.md)).
 11. **Etapa 2:** o contexto passou de 13,8 KB para 200 KB, e entrou um cenário com instrução para consultar o OpenViking. Os critérios foram escritos antes ([spec](../specs/contexto-grande/spec.md)).
 12. **Resultado da etapa 2:** o OpenViking custou 55% menos que o `AGENTS.md` completo no Claude Code, a instrução fez o Codex usar o servidor, e o enxuto continuou o mais barato ([evidência](evidence/05-instrucao-e-contexto-grande.md)).
+13. **Etapa 3:** os mesmos arquivos numa pasta comum do repositório, com a mesma instrução. A qualidade foi a mesma nos dois agentes, e o custo, parecido no Claude Code ([evidência](evidence/06-pasta-comum-no-lugar-do-servidor.md)).
 
 ## Reproduzir
 
@@ -76,4 +80,5 @@ Os comandos estão no [README do projeto](../README.md#como-rodar). Para refazer
 ```bash
 node scripts/analyze.mjs             # etapa 1
 ETAPA=2 node scripts/analyze.mjs     # etapa 2
+ETAPA=3 node scripts/analyze.mjs     # etapa 3, comparada com a 2
 ```

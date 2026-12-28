@@ -1,0 +1,129 @@
+{
+  "scenario": "F",
+  "repetition": 1,
+  "id": "F-1",
+  "agent": "claude",
+  "phase": "principal",
+  "fingerprint": "eb982bcd55b4",
+  "agentVersion": "2.1.358",
+  "model": "claude-sonnet-5-6",
+  "startedAt": "2026-12-28T07:02:16.923Z",
+  "success": true,
+  "firstTry": true,
+  "corrections": 0,
+  "costUsd": 0.9067299999999999,
+  "tokens": {
+    "input": 50,
+    "cacheWrite": 141814,
+    "cacheRead": 1112820,
+    "output": 34379,
+    "total": 1289063
+  },
+  "toolCalls": 112,
+  "failedTestRuns": 4,
+  "denials": 5,
+  "seconds": 247,
+  "sawEvaluation": false,
+  "evaluations": [
+    {
+      "compiled": true,
+      "acceptance": {
+        "passed": 18,
+        "total": 18
+      },
+      "conventions": {
+        "passed": 15,
+        "total": 15
+      },
+      "regression": {
+        "passed": 3,
+        "total": 3
+      },
+      "projectSuite": {
+        "passed": 24,
+        "total": 24
+      },
+      "success": true,
+      "failedConventions": [],
+      "failures": []
+    }
+  ],
+  "sessions": [
+    {
+      "finished": true,
+      "subtype": "success",
+      "limitReached": false,
+      "loginExpired": false,
+      "isError": false,
+      "message": "A spec está implementada e `./gradlew test` passa, mas **não consegui fazer o commit**: o modo de permissão bloqueou o `git add` e o `git commit`. As alterações estão no working tree. Para commitar:\n\n```bash\ngit add README.md docs/projetos/order-service/arquitetura.md src/main/java/com/orderservice/",
+      "costUsd": 0.9067299999999999,
+      "usage": {
+        "input": 50,
+        "cacheWrite": 141814,
+        "cacheRead": 1112820,
+        "output": 34379,
+        "total": 1289063
+      },
+      "cumulative": {
+        "costUsd": 0.9067299999999999,
+        "usage": {
+          "input": 50,
+          "cacheWrite": 141814,
+          "cacheRead": 1112820,
+          "output": 34379,
+          "total": 1289063
+        }
+      },
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 50,
+          "outputTokens": 34379,
+          "cacheReadInputTokens": 1112820,
+          "cacheCreationInputTokens": 141814,
+          "webSearchRequests": 0,
+          "costUSD": 0.9067299999999999,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 5555,
+          "cacheCreationEphemeral5mInputTokens": 77132,
+          "cacheCreationEphemeral1hInputTokens": 64682,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "turns": 66,
+      "denials": 5,
+      "toolCalls": 112,
+      "tools": {
+        "Bash": 3,
+        "Read": 71,
+        "Glob": 4,
+        "Skill": 2,
+        "PowerShell": 10,
+        "Write": 10,
+        "Edit": 8,
+        "Agent": 2,
+        "Grep": 2
+      },
+      "failedTestRuns": 4,
+      "sawEvaluation": false,
+      "init": {
+        "version": "2.1.358",
+        "plugins": [
+          "mattpocock-skills",
+          "cc-plugin-agents-md",
+          "cc-plugin-telemetry",
+          "cc-plugin-privacy",
+          "cc-plugin-plugin-authoring",
+          "cc-plugin-flag-gate",
+          "cc-plugin-flag",
+          "cc-plugin-verbs"
+        ],
+        "mcp": []
+      },
+      "timedOut": false,
+      "seconds": 247
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 // A pasta de cada rodada: um clone novo do order-service no commit fixo, com a spec e só o contexto do cenário.
-import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CODEX_DOC_BYTES, CONTEXT, PINS, ROOT, RUNS, STAGE } from "./config.mjs";
 import { listFiles } from "./freeze.mjs";
@@ -21,6 +21,7 @@ export function agentsMdFor(scenario) {
   if (scenario === "B") return fullAgentsMd();
   if (scenario === "D") return readFileSync(path.join(ROOT, "cenarios", "agents-enxuto.md"), "utf8");
   if (scenario === "E") return readFileSync(path.join(ROOT, "etapa-2", "agents-openviking.md"), "utf8");
+  if (scenario === "F") return readFileSync(path.join(ROOT, "etapa-3", "agents-docs.md"), "utf8");
   return null;
 }
 
@@ -38,6 +39,8 @@ export function prepareWorkspace(dir, scenario) {
   git("remote", "remove", "origin");
   mkdirSync(path.join(dir, "docs", "specs"), { recursive: true });
   copyFileSync(path.join(ROOT, "docs", "specs", "aprovacao-ordens.md"), path.join(dir, "docs", "specs", "aprovacao-ordens.md"));
+  // F tem os mesmos arquivos que C e E buscam no servidor, com os mesmos nomes de pasta
+  if (scenario === "F") cpSync(CONTEXT, path.join(dir, "docs", "projetos"), { recursive: true });
   const agentsMd = agentsMdFor(scenario);
   if (agentsMd) writeFileSync(path.join(dir, "AGENTS.md"), agentsMd);
   git("add", "-A");

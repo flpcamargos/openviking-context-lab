@@ -28,7 +28,7 @@ export function compare(a, base) {
 }
 
 export function byScenario(rounds) {
-  return Object.fromEntries(["A", "B", "C", "D", "E"].map((s) => [s, rounds.filter((r) => r.scenario === s)]).filter(([, list]) => list.length));
+  return Object.fromEntries(["A", "B", "C", "D", "E", "F"].map((s) => [s, rounds.filter((r) => r.scenario === s)]).filter(([, list]) => list.length));
 }
 
 export const number = (value, digits) => value.toLocaleString("pt-BR", { minimumFractionDigits: digits, maximumFractionDigits: digits });

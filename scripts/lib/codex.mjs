@@ -2,7 +2,7 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
-import { CODEX, CODEX_DOC_BYTES, ROOT, ROUND_TIMEOUT_MS, RUNS, TOOLS, usesOpenViking } from "./config.mjs";
+import { CODEX, CODEX_DOC_BYTES, ROOT, ROUND_TIMEOUT_MS, RUNS, SCENARIOS, TOOLS, usesOpenViking } from "./config.mjs";
 import { baseEnv, openVikingEnv } from "./environment.mjs";
 import { run, runAsync } from "./proc.mjs";
 
@@ -70,13 +70,13 @@ export function codexArgs({ scenario, sessionId, resume }) {
   ];
 }
 
-/** Mostra, sem gastar cota, o que o modelo receberia: só o cenário C pode ver o OpenViking. */
+/** Mostra, sem gastar cota, o que o modelo receberia: só C e E podem ver o OpenViking. */
 export function checkIsolation() {
-  for (const scenario of ["B", "C"]) {
+  for (const scenario of Object.keys(SCENARIOS)) {
     const args = codexArgs({ scenario });
     const overrides = args.flatMap((arg, i) => ["-c", "--disable"].includes(arg) ? [arg, args[i + 1]] : []);
     const { stdout } = run(process.execPath, [BIN, "debug", "prompt-input", ...overrides, "teste"], { env: codexEnv(), cwd: RUNS });
-    if (stdout.includes("mcp__openviking") !== (scenario === "C")) throw new Error(`o cenário ${scenario} está com o plugin do OpenViking errado`);
+    if (stdout.includes("mcp__openviking") !== usesOpenViking(scenario)) throw new Error(`o cenário ${scenario} está com o plugin do OpenViking errado`);
   }
 }
 

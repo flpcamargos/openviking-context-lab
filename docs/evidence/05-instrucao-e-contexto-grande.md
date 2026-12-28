@@ -21,9 +21,9 @@ Isso também explica a economia em relação ao `AGENTS.md` completo. O agente c
 ## Como C falhou no Codex
 
 - As cinco primeiras entregas mudaram o construtor do `ServiceOrderService`, e o teste existente deixou de compilar, como no cenário A da etapa 1. Avaliadas sem esse teste, as cinco passam em 18 de 18, com 4 de 15 convenções.
-- Em C-1, a aplicação não subiu depois das duas correções: a classe ficou com dois construtores, e nenhum marcado para o Spring. É a única das 72 rodadas principais que terminou sem sucesso. C-4 teve o mesmo erro na primeira correção e resolveu na segunda.
+- Em C-1, a aplicação não subiu depois das duas correções: a classe ficou com dois construtores, e nenhum marcado para o Spring. É a única das 72 rodadas principais das etapas 1 e 2 que terminou sem sucesso. C-4 teve o mesmo erro na primeira correção e resolveu na segunda.
 
 ## O que isso não prova
 
 - A instrução já trazia o caminho da pasta. Uma frase genérica, sem o caminho, não foi testada.
-- Uma instrução que apontasse para arquivos comuns, numa pasta `docs/` do repositório, também não foi testada. Ela pode dar o mesmo resultado sem servidor.
+- A mesma instrução apontando para arquivos comuns, numa pasta `docs/`, foi testada depois, na etapa 3 ([evidência 06](06-pasta-comum-no-lugar-do-servidor.md)).

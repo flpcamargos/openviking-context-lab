@@ -1,0 +1,13 @@
+agent,phase,scenario,repetition,success,first_try,corrections,acceptance,conventions_passed,conventions_total,cost_usd,tokens_total,tokens_input,tokens_cache_write,tokens_cache_read,tokens_output,openviking_recall_tokens,openviking_mcp_calls,tool_calls,failed_test_runs,denials,seconds,saw_evaluation,model,agent_version,fingerprint
+claude,piloto,F,1,true,true,0,18/18,15,15,0.7665,1139999,48,129955,984326,25670,,,81,1,6,168,false,claude-sonnet-5-6,2.1.358,eb982bcd55b4
+claude,principal,F,1,true,true,0,18/18,15,15,0.9067,1289063,50,141814,1112820,34379,,,112,4,5,247,false,claude-sonnet-5-6,2.1.358,eb982bcd55b4
+claude,principal,F,2,true,true,0,18/18,15,15,0.8419,1290119,52,130259,1129093,30715,,,74,3,6,193,false,claude-sonnet-5-6,2.1.358,eb982bcd55b4
+claude,principal,F,3,true,true,0,18/18,15,15,0.9630,1660724,62,142650,1483121,34891,,,133,3,8,210,false,claude-sonnet-5-6,2.1.358,eb982bcd55b4
+claude,principal,F,4,true,true,0,18/18,15,15,0.8201,1048329,42,126026,890149,32112,,,119,4,4,170,false,claude-sonnet-5-6,2.1.358,eb982bcd55b4
+claude,principal,F,5,true,true,0,18/18,15,15,1.0168,1618959,62,145219,1434222,39456,,,115,5,6,260,false,claude-sonnet-5-6,2.1.358,eb982bcd55b4
+codex,piloto,F,1,true,true,0,18/18,15,15,,871749,27801,0,834567,9381,,,18,2,0,644,false,gpt-6-luna,0.180.0,eb982bcd55b4
+codex,principal,F,1,true,true,0,18/18,14,15,,1381025,36337,0,1333027,11661,,,18,1,0,402,false,gpt-6-luna,0.180.0,eb982bcd55b4
+codex,principal,F,2,true,true,0,18/18,15,15,,1600642,39601,0,1547454,13587,,,38,2,0,887,false,gpt-6-luna,0.180.0,eb982bcd55b4
+codex,principal,F,3,true,true,0,18/18,15,15,,2362066,46366,0,2297463,18237,,,40,5,0,1049,false,gpt-6-luna,0.180.0,eb982bcd55b4
+codex,principal,F,4,true,true,0,18/18,15,15,,2757509,49715,0,2689087,18707,,,38,1,0,871,false,gpt-6-luna,0.180.0,eb982bcd55b4
+codex,principal,F,5,true,true,0,18/18,15,15,,1102168,28687,0,1063047,10434,,,30,2,0,695,false,gpt-6-luna,0.180.0,eb982bcd55b4

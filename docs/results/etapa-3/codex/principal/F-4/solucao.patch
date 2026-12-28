@@ -1,0 +1,558 @@
+diff --git a/README.md b/README.md
+index 1d57088..ae1fb92 100644
+--- a/README.md
++++ b/README.md
+@@ -19,6 +19,9 @@ O experimento de particionamento no Kafka (chave de alta vs. baixa cardinalidade
+ ## O que tem dentro
+ 
+ - **`POST /v1/service-orders`**: valida a entrada (nome, documento, CEP, tipo de contato), busca o logradouro no ViaCEP e grava a ordem com status `OPEN`.
++- **`GET /v1/service-orders/{id}`**: consulta uma ordem sem expor documento, contato ou endereço do cliente.
++- **`POST /v1/service-orders/{id}/approval`**: aprova uma ordem que aguarda aprovação; repetir a aprovação é idempotente.
++- **`POST /v1/service-orders/{id}/rejection`**: recusa uma ordem que aguarda aprovação e registra seu encerramento.
+ - **Job Quartz** (`ProcessingJob`): lê as ordens e aplica um processador por status (`OPEN`, `CLOSED`, `WAITING_APPROVAL`), uma estratégia por classe em `processor/`.
+ - **Tratamento de erros** centralizado em `ExceptionHandlerController`, com resposta padronizada e erros por campo.
+ - A entidade é mapeada no schema `ORDER_OWNER`, criado pelo Hibernate na subida.
+diff --git a/src/main/java/com/orderservice/approval/ApprovalAppExceptionCode.java b/src/main/java/com/orderservice/approval/ApprovalAppExceptionCode.java
+new file mode 100644
+index 0000000..43af1ff
+--- /dev/null
++++ b/src/main/java/com/orderservice/approval/ApprovalAppExceptionCode.java
+@@ -0,0 +1,18 @@
++package com.orderservice.approval;
++
++import org.springframework.http.HttpStatus;
++
++enum ApprovalAppExceptionCode {
++    ORDER_NOT_FOUND(HttpStatus.NOT_FOUND),
++    TRANSITION_NOT_ALLOWED(HttpStatus.CONFLICT);
++
++    private final HttpStatus status;
++
++    ApprovalAppExceptionCode(HttpStatus status) {
++        this.status = status;
++    }
++
++    HttpStatus status() {
++        return status;
++    }
++}
+diff --git a/src/main/java/com/orderservice/approval/ApprovalComponentImpl.java b/src/main/java/com/orderservice/approval/ApprovalComponentImpl.java
+new file mode 100644
+index 0000000..52ac36c
+--- /dev/null
++++ b/src/main/java/com/orderservice/approval/ApprovalComponentImpl.java
+@@ -0,0 +1,29 @@
++package com.orderservice.approval;
++
++import com.orderservice.approval.api.ApprovalComponent;
++import com.orderservice.approval.api.ApprovalResponse;
++import org.springframework.stereotype.Component;
++
++@Component
++class ApprovalComponentImpl implements ApprovalComponent {
++    private final ApprovalService service;
++
++    ApprovalComponentImpl(ApprovalService service) {
++        this.service = service;
++    }
++
++    @Override
++    public ApprovalResponse find(Long id) {
++        return service.find(id);
++    }
++
++    @Override
++    public ApprovalResponse approve(Long id) {
++        return service.approve(id);
++    }
++
++    @Override
++    public ApprovalResponse reject(Long id) {
++        return service.reject(id);
++    }
++}
+diff --git a/src/main/java/com/orderservice/approval/ApprovalController.java b/src/main/java/com/orderservice/approval/ApprovalController.java
+new file mode 100644
+index 0000000..12b1610
+--- /dev/null
++++ b/src/main/java/com/orderservice/approval/ApprovalController.java
+@@ -0,0 +1,38 @@
++package com.orderservice.approval;
++
++import com.orderservice.approval.api.ApprovalComponent;
++import com.orderservice.approval.api.ApprovalResponse;
++import io.swagger.v3.oas.annotations.Operation;
++import org.springframework.web.bind.annotation.GetMapping;
++import org.springframework.web.bind.annotation.PathVariable;
++import org.springframework.web.bind.annotation.PostMapping;
++import org.springframework.web.bind.annotation.RequestMapping;
++import org.springframework.web.bind.annotation.RestController;
++
++@RestController
++@RequestMapping("/v1/service-orders/{id}")
++class ApprovalController {
++    private final ApprovalComponent component;
++
++    ApprovalController(ApprovalComponent component) {
++        this.component = component;
++    }
++
++    @GetMapping
++    @Operation(summary = "Consultar uma ordem de serviço pelo id.")
++    ApprovalResponse find(@PathVariable Long id) {
++        return component.find(id);
++    }
++
++    @PostMapping("/approval")
++    @Operation(summary = "Aprovar uma ordem de serviço aguardando aprovação.")
++    ApprovalResponse approve(@PathVariable Long id) {
++        return component.approve(id);
++    }
++
++    @PostMapping("/rejection")
++    @Operation(summary = "Recusar uma ordem de serviço aguardando aprovação.")
++    ApprovalResponse reject(@PathVariable Long id) {
++        return component.reject(id);
++    }
++}
+diff --git a/src/main/java/com/orderservice/approval/ApprovalException.java b/src/main/java/com/orderservice/approval/ApprovalException.java
+new file mode 100644
+index 0000000..22d4026
+--- /dev/null
++++ b/src/main/java/com/orderservice/approval/ApprovalException.java
+@@ -0,0 +1,14 @@
++package com.orderservice.approval;
++
++final class ApprovalException extends RuntimeException {
++    private final ApprovalAppExceptionCode code;
++
++    ApprovalException(ApprovalAppExceptionCode code, String detail) {
++        super(detail);
++        this.code = code;
++    }
++
++    ApprovalAppExceptionCode getCode() {
++        return code;
++    }
++}
+diff --git a/src/main/java/com/orderservice/approval/ApprovalExceptionHandler.java b/src/main/java/com/orderservice/approval/ApprovalExceptionHandler.java
+new file mode 100644
+index 0000000..a79b159
+--- /dev/null
++++ b/src/main/java/com/orderservice/approval/ApprovalExceptionHandler.java
+@@ -0,0 +1,16 @@
++package com.orderservice.approval;
++
++import org.springframework.http.ProblemDetail;
++import org.springframework.web.bind.annotation.ExceptionHandler;
++import org.springframework.web.bind.annotation.RestControllerAdvice;
++
++@RestControllerAdvice(basePackageClasses = ApprovalController.class)
++class ApprovalExceptionHandler {
++    @ExceptionHandler(ApprovalException.class)
++    ProblemDetail handle(ApprovalException exception) {
++        ProblemDetail problem = ProblemDetail.forStatusAndDetail(exception.getCode().status(), exception.getMessage());
++        problem.setTitle(exception.getCode().status().getReasonPhrase());
++        problem.setProperty("code", exception.getCode().name());
++        return problem;
++    }
++}
+diff --git a/src/main/java/com/orderservice/approval/ApprovalService.java b/src/main/java/com/orderservice/approval/ApprovalService.java
+new file mode 100644
+index 0000000..d874247
+--- /dev/null
++++ b/src/main/java/com/orderservice/approval/ApprovalService.java
+@@ -0,0 +1,87 @@
++package com.orderservice.approval;
++
++import com.orderservice.approval.api.ApprovalResponse;
++import com.orderservice.enumeration.StatusType;
++import com.orderservice.model.ServiceOrder;
++import com.orderservice.repository.ServiceOrderRepository;
++import io.micrometer.core.instrument.MeterRegistry;
++import org.springframework.stereotype.Service;
++import org.springframework.transaction.annotation.Transactional;
++import org.springframework.transaction.support.TransactionSynchronization;
++import org.springframework.transaction.support.TransactionSynchronizationManager;
++
++import java.time.LocalDateTime;
++
++@Service
++class ApprovalService {
++    private final ServiceOrderRepository repository;
++    private final MeterRegistry meterRegistry;
++
++    ApprovalService(ServiceOrderRepository repository, MeterRegistry meterRegistry) {
++        this.repository = repository;
++        this.meterRegistry = meterRegistry;
++    }
++
++    @Transactional(readOnly = true)
++    ApprovalResponse find(Long id) {
++        return toResponse(findOrder(id));
++    }
++
++    @Transactional
++    ApprovalResponse approve(Long id) {
++        ServiceOrder order = findOrder(id);
++        if (order.getStatusType() == StatusType.READY_RUN) {
++            return toResponse(order);
++        }
++        requireWaitingApproval(order, "aprovada");
++        order.setStatusType(StatusType.READY_RUN);
++        ServiceOrder saved = repository.save(order);
++        recordTransition(StatusType.WAITING_APPROVAL, StatusType.READY_RUN);
++        return toResponse(saved);
++    }
++
++    @Transactional
++    ApprovalResponse reject(Long id) {
++        ServiceOrder order = findOrder(id);
++        requireWaitingApproval(order, "recusada");
++        order.setStatusType(StatusType.CLOSED);
++        order.setClosingDate(LocalDateTime.now());
++        ServiceOrder saved = repository.save(order);
++        recordTransition(StatusType.WAITING_APPROVAL, StatusType.CLOSED);
++        return toResponse(saved);
++    }
++
++    private ServiceOrder findOrder(Long id) {
++        return repository.findById(id).orElseThrow(() -> new ApprovalException(
++                ApprovalAppExceptionCode.ORDER_NOT_FOUND, "A ordem " + id + " não foi encontrada."));
++    }
++
++    private void requireWaitingApproval(ServiceOrder order, String decision) {
++        if (order.getStatusType() != StatusType.WAITING_APPROVAL) {
++            throw new ApprovalException(ApprovalAppExceptionCode.TRANSITION_NOT_ALLOWED,
++                    "A ordem " + order.getOidServiceOrder() + " está em " + order.getStatusType()
++                            + " e não pode ser " + decision + ".");
++        }
++    }
++
++    private void recordTransition(StatusType from, StatusType to) {
++        Runnable increment = () -> meterRegistry.counter(
++                "approval.transition", "from", from.name(), "to", to.name()).increment();
++        if (!TransactionSynchronizationManager.isSynchronizationActive()) {
++            increment.run();
++            return;
++        }
++        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
++            @Override
++            public void afterCommit() {
++                increment.run();
++            }
++        });
++    }
++
++    private ApprovalResponse toResponse(ServiceOrder order) {
++        return new ApprovalResponse(order.getOidServiceOrder(), order.getStatusType(), order.getCustomerName(),
++                order.getServiceOrderType(), order.getJobDescription(), order.getOpenDate(), order.getClosingDate(),
++                order.getResponsible());
++    }
++}
+diff --git a/src/main/java/com/orderservice/approval/api/ApprovalComponent.java b/src/main/java/com/orderservice/approval/api/ApprovalComponent.java
+new file mode 100644
+index 0000000..37dcaaf
+--- /dev/null
++++ b/src/main/java/com/orderservice/approval/api/ApprovalComponent.java
+@@ -0,0 +1,9 @@
++package com.orderservice.approval.api;
++
++public interface ApprovalComponent {
++    ApprovalResponse find(Long id);
++
++    ApprovalResponse approve(Long id);
++
++    ApprovalResponse reject(Long id);
++}
+diff --git a/src/main/java/com/orderservice/approval/api/ApprovalResponse.java b/src/main/java/com/orderservice/approval/api/ApprovalResponse.java
+new file mode 100644
+index 0000000..a24c16b
+--- /dev/null
++++ b/src/main/java/com/orderservice/approval/api/ApprovalResponse.java
+@@ -0,0 +1,17 @@
++package com.orderservice.approval.api;
++
++import com.orderservice.enumeration.ServiceOrderType;
++import com.orderservice.enumeration.StatusType;
++
++import java.time.LocalDateTime;
++
++public record ApprovalResponse(
++        Long id,
++        StatusType status,
++        String customerName,
++        ServiceOrderType serviceOrderType,
++        String jobDescription,
++        LocalDateTime openDate,
++        LocalDateTime closingDate,
++        String responsible) {
++}
+diff --git a/src/test/java/com/orderservice/approval/ApprovalControllerTest.java b/src/test/java/com/orderservice/approval/ApprovalControllerTest.java
+new file mode 100644
+index 0000000..701b048
+--- /dev/null
++++ b/src/test/java/com/orderservice/approval/ApprovalControllerTest.java
+@@ -0,0 +1,122 @@
++package com.orderservice.approval;
++
++import com.orderservice.approval.api.ApprovalComponent;
++import com.orderservice.approval.api.ApprovalResponse;
++import com.orderservice.enumeration.ServiceOrderType;
++import com.orderservice.enumeration.StatusType;
++import org.junit.jupiter.api.Test;
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
++import org.springframework.context.annotation.Import;
++import org.springframework.test.context.bean.override.mockito.MockitoBean;
++import org.springframework.test.web.servlet.MockMvc;
++
++import java.time.LocalDateTime;
++
++import static org.mockito.Mockito.when;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
++
++@WebMvcTest(controllers = ApprovalController.class)
++@Import(ApprovalExceptionHandler.class)
++class ApprovalControllerTest {
++    @Autowired
++    private MockMvc mockMvc;
++
++    @MockitoBean
++    private ApprovalComponent component;
++
++    @Test
++    void dadaOrdem_quandoConsultar_deveResponderCamposPublicos() throws Exception {
++        when(component.find(7L)).thenReturn(response(StatusType.WAITING_APPROVAL));
++
++        mockMvc.perform(get("/v1/service-orders/7"))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$.id").value(7))
++                .andExpect(jsonPath("$.status").value("WAITING_APPROVAL"))
++                .andExpect(jsonPath("$.customerName").value("Cliente"))
++                .andExpect(jsonPath("$.serviceOrderType").value("SERVICE_REQUEST"))
++                .andExpect(jsonPath("$.jobDescription").value("Reparo"))
++                .andExpect(jsonPath("$.openDate").exists())
++                .andExpect(jsonPath("$.closingDate").exists())
++                .andExpect(jsonPath("$.responsible").value("Equipe"))
++                .andExpect(jsonPath("$.taxIdNumber").doesNotExist())
++                .andExpect(jsonPath("$.contact").doesNotExist())
++                .andExpect(jsonPath("$.address").doesNotExist());
++    }
++
++    @Test
++    void dadaOrdemAguardando_quandoAprovar_deveResponderOrdemAtualizada() throws Exception {
++        when(component.approve(7L)).thenReturn(response(StatusType.READY_RUN));
++
++        mockMvc.perform(post("/v1/service-orders/7/approval"))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$.status").value("READY_RUN"));
++    }
++
++    @Test
++    void dadaOrdemAguardando_quandoRecusar_deveResponderOrdemEncerrada() throws Exception {
++        when(component.reject(7L)).thenReturn(response(StatusType.CLOSED));
++
++        mockMvc.perform(post("/v1/service-orders/7/rejection"))
++                .andExpect(status().isOk())
++                .andExpect(jsonPath("$.status").value("CLOSED"));
++    }
++
++    @Test
++    void dadoIdInexistente_quandoConsultar_deveResponderProblema404() throws Exception {
++        when(component.find(7L)).thenThrow(new ApprovalException(ApprovalAppExceptionCode.ORDER_NOT_FOUND, "A ordem 7 não foi encontrada."));
++
++        mockMvc.perform(get("/v1/service-orders/7"))
++                .andExpect(status().isNotFound())
++                .andExpect(content().contentTypeCompatibleWith("application/problem+json"))
++                .andExpect(jsonPath("$.code").value("ORDER_NOT_FOUND"))
++                .andExpect(jsonPath("$.detail").isNotEmpty());
++    }
++
++    @Test
++    void dadaTransicaoInvalida_quandoAprovar_deveResponderProblema409() throws Exception {
++        when(component.approve(7L)).thenThrow(new ApprovalException(ApprovalAppExceptionCode.TRANSITION_NOT_ALLOWED, "A ordem 7 está em OPEN e não pode receber essa decisão."));
++
++        mockMvc.perform(post("/v1/service-orders/7/approval"))
++                .andExpect(status().isConflict())
++                .andExpect(content().contentTypeCompatibleWith("application/problem+json"))
++                .andExpect(jsonPath("$.code").value("TRANSITION_NOT_ALLOWED"))
++                .andExpect(jsonPath("$.detail").isNotEmpty());
++    }
++
++    @Test
++    void dadoIdInexistente_quandoDecidir_deveResponder404() throws Exception {
++        when(component.approve(7L)).thenThrow(new ApprovalException(
++                ApprovalAppExceptionCode.ORDER_NOT_FOUND, "A ordem 7 não foi encontrada."));
++        when(component.reject(7L)).thenThrow(new ApprovalException(
++                ApprovalAppExceptionCode.ORDER_NOT_FOUND, "A ordem 7 não foi encontrada."));
++
++        mockMvc.perform(post("/v1/service-orders/7/approval"))
++                .andExpect(status().isNotFound())
++                .andExpect(jsonPath("$.code").value("ORDER_NOT_FOUND"));
++        mockMvc.perform(post("/v1/service-orders/7/rejection"))
++                .andExpect(status().isNotFound())
++                .andExpect(jsonPath("$.code").value("ORDER_NOT_FOUND"));
++    }
++
++    @Test
++    void dadaOrdemEncerrada_quandoRecusar_deveResponderProblema409() throws Exception {
++        when(component.reject(7L)).thenThrow(new ApprovalException(
++                ApprovalAppExceptionCode.TRANSITION_NOT_ALLOWED, "A ordem 7 está em CLOSED e não pode ser recusada."));
++
++        mockMvc.perform(post("/v1/service-orders/7/rejection"))
++                .andExpect(status().isConflict())
++                .andExpect(content().contentTypeCompatibleWith("application/problem+json"))
++                .andExpect(jsonPath("$.code").value("TRANSITION_NOT_ALLOWED"))
++                .andExpect(jsonPath("$.detail").value("A ordem 7 está em CLOSED e não pode ser recusada."));
++    }
++
++    private ApprovalResponse response(StatusType status) {
++        return new ApprovalResponse(7L, status, "Cliente", ServiceOrderType.SERVICE_REQUEST,
++                "Reparo", LocalDateTime.parse("2026-12-01T10:00:00"), LocalDateTime.parse("2026-12-02T10:00:00"), "Equipe");
++    }
++}
+diff --git a/src/test/java/com/orderservice/approval/ApprovalServiceTest.java b/src/test/java/com/orderservice/approval/ApprovalServiceTest.java
+new file mode 100644
+index 0000000..4ddb213
+--- /dev/null
++++ b/src/test/java/com/orderservice/approval/ApprovalServiceTest.java
+@@ -0,0 +1,134 @@
++package com.orderservice.approval;
++
++import com.orderservice.approval.api.ApprovalResponse;
++import com.orderservice.enumeration.StatusType;
++import com.orderservice.model.ServiceOrder;
++import com.orderservice.repository.ServiceOrderRepository;
++import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.Test;
++
++import java.util.Optional;
++import java.util.List;
++
++import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.assertThatThrownBy;
++import static org.mockito.Mockito.mock;
++import static org.mockito.Mockito.never;
++import static org.mockito.Mockito.verify;
++import static org.mockito.Mockito.when;
++import static org.mockito.ArgumentMatchers.any;
++
++class ApprovalServiceTest {
++
++    private ServiceOrderRepository repository;
++    private SimpleMeterRegistry registry;
++    private ApprovalService service;
++
++    @BeforeEach
++    void setUp() {
++        repository = mock(ServiceOrderRepository.class);
++        registry = new SimpleMeterRegistry();
++        service = new ApprovalService(repository, registry);
++    }
++
++    @Test
++    void dadaOrdemAguardandoAprovacao_quandoAprovar_deveProntaParaExecucaoEContarTransicao() {
++        ServiceOrder order = order(StatusType.WAITING_APPROVAL);
++        when(repository.findById(7L)).thenReturn(Optional.of(order));
++        when(repository.save(order)).thenReturn(order);
++
++        ApprovalResponse result = service.approve(7L);
++
++        assertThat(result.status()).isEqualTo(StatusType.READY_RUN);
++        assertThat(registry.get("approval.transition").tag("from", "WAITING_APPROVAL").tag("to", "READY_RUN").counter().count()).isEqualTo(1);
++        verify(repository).save(order);
++    }
++
++    @Test
++    void dadaOrdemPronta_quandoAprovar_deveSerIdempotenteSemContarTransicao() {
++        ServiceOrder order = order(StatusType.READY_RUN);
++        when(repository.findById(7L)).thenReturn(Optional.of(order));
++
++        assertThat(service.approve(7L).status()).isEqualTo(StatusType.READY_RUN);
++
++        assertThat(registry.getMeters()).isEmpty();
++        verify(repository, never()).save(any());
++    }
++
++    @Test
++    void dadaOrdemAguardandoAprovacao_quandoRecusar_deveEncerrarEContarTransicao() {
++        ServiceOrder order = order(StatusType.WAITING_APPROVAL);
++        when(repository.findById(7L)).thenReturn(Optional.of(order));
++        when(repository.save(order)).thenReturn(order);
++
++        ApprovalResponse result = service.reject(7L);
++
++        assertThat(result.status()).isEqualTo(StatusType.CLOSED);
++        assertThat(result.closingDate()).isNotNull();
++        assertThat(registry.get("approval.transition").tag("from", "WAITING_APPROVAL").tag("to", "CLOSED").counter().count()).isEqualTo(1);
++    }
++
++    @Test
++    void dadaOrdemAberta_quandoAprovar_deveRecusarTransicaoSemContar() {
++        when(repository.findById(7L)).thenReturn(Optional.of(order(StatusType.OPEN)));
++
++        assertThatThrownBy(() -> service.approve(7L))
++                .isInstanceOf(ApprovalException.class)
++                .extracting("code").isEqualTo(ApprovalAppExceptionCode.TRANSITION_NOT_ALLOWED);
++
++        assertThat(registry.getMeters()).isEmpty();
++    }
++
++    @Test
++    void dadasOrdensEmOutrosStatus_quandoAprovar_deveRecusarSemAlterarNemContar() {
++        for (StatusType status : List.of(StatusType.OPEN, StatusType.PROCESSING, StatusType.PAUSED, StatusType.CLOSED)) {
++            ServiceOrder order = order(status);
++            when(repository.findById(7L)).thenReturn(Optional.of(order));
++
++            assertThatThrownBy(() -> service.approve(7L))
++                    .isInstanceOf(ApprovalException.class)
++                    .extracting("code").isEqualTo(ApprovalAppExceptionCode.TRANSITION_NOT_ALLOWED);
++            assertThat(order.getStatusType()).isEqualTo(status);
++        }
++
++        assertThat(registry.getMeters()).isEmpty();
++        verify(repository, never()).save(any());
++    }
++
++    @Test
++    void dadasOrdensEmOutrosStatus_quandoRecusar_deveRecusarSemAlterarNemContar() {
++        for (StatusType status : StatusType.values()) {
++            if (status == StatusType.WAITING_APPROVAL) {
++                continue;
++            }
++            ServiceOrder order = order(status);
++            when(repository.findById(7L)).thenReturn(Optional.of(order));
++
++            assertThatThrownBy(() -> service.reject(7L))
++                    .isInstanceOf(ApprovalException.class)
++                    .extracting("code").isEqualTo(ApprovalAppExceptionCode.TRANSITION_NOT_ALLOWED);
++            assertThat(order.getStatusType()).isEqualTo(status);
++        }
++
++        assertThat(registry.getMeters()).isEmpty();
++        verify(repository, never()).save(any());
++    }
++
++    @Test
++    void dadoIdInexistente_quandoConsultar_deveInformarOrdemNaoEncontrada() {
++        when(repository.findById(7L)).thenReturn(Optional.empty());
++
++        assertThatThrownBy(() -> service.find(7L))
++                .isInstanceOf(ApprovalException.class)
++                .extracting("code").isEqualTo(ApprovalAppExceptionCode.ORDER_NOT_FOUND);
++    }
++
++    private ServiceOrder order(StatusType status) {
++        ServiceOrder order = new ServiceOrder();
++        order.setOidServiceOrder(7L);
++        order.setStatusType(status);
++        order.setCustomerName("Cliente");
++        return order;
++    }
++}

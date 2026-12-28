@@ -66,6 +66,8 @@ async function up() {
 }
 
 async function load() {
+  // Sem esta trava, a limpeza abaixo apagaria o contexto das outras etapas
+  if (!OV_RESOURCE) throw new Error("a etapa 3 não usa o OpenViking");
   await up();
   const contentHash = hashFiles(ROOT, [path.relative(ROOT, CONTEXT)]);
   const loaded = existsSync(REPORT) && JSON.parse(readFileSync(REPORT, "utf8"));

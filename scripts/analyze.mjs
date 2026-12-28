@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { byScenario, compare, describe, METRICS, number, percent } from "./lib/analysis.mjs";
-import { RESULTS, SCENARIOS } from "./lib/config.mjs";
+import { LABELS, RESULTS, ROOT, SCENARIOS, STAGE } from "./lib/config.mjs";
 import { dotPlot } from "./lib/dotplot.mjs";
 import { writeAtomic } from "./lib/proc.mjs";
 import { readRounds, writeSummaryCsv } from "./lib/summary.mjs";
@@ -13,15 +13,17 @@ const NAMES = { claude: "Claude Code", codex: "Codex" };
 const table = (head, rows) => [head, head.map(() => "---"), ...rows].map((row) => `| ${row.join(" | ")} |`).join("\n");
 
 writeSummaryCsv();
+// A etapa 3 só tem o cenário F: os outros vêm da etapa 2, com o mesmo contexto, as mesmas versões e a mesma tarefa
+const all = [...readRounds(), ...(STAGE === "3" ? readRounds(path.join(ROOT, "docs", "results", "etapa-2")) : [])];
 for (const agent of ["claude", "codex"]) {
-  const rounds = readRounds().filter((r) => r.agent === agent && r.phase === phase);
-  if (!rounds.length) continue;
+  const rounds = all.filter((r) => r.agent === agent && r.phase === phase);
+  if (!rounds.some((r) => r.scenario in SCENARIOS)) continue;
   const groups = byScenario(rounds);
   const keys = Object.keys(groups);
   const metrics = Object.entries(METRICS).filter(([, m]) => rounds.every((r) => m.get(r) != null));
   const stats = Object.fromEntries(metrics.map(([id, m]) => [id, Object.fromEntries(keys.map((k) => [k, describe(groups[k].map(m.get))]))]));
   const count = (k, test) => `${groups[k].filter(test).length} de ${groups[k].length}`;
-  const pairs = [["B", "A"], ["C", "A"], ["D", "A"], ["C", "B"], ["D", "B"], ["E", "B"], ["E", "C"], ["E", "D"]].filter((pair) => pair.every((k) => groups[k]));
+  const pairs = [["B", "A"], ["C", "A"], ["D", "A"], ["C", "B"], ["D", "B"], ["E", "B"], ["E", "C"], ["E", "D"], ["F", "B"], ["F", "C"], ["F", "D"], ["F", "E"]].filter((pair) => pair.every((k) => groups[k]));
   const firstFile = path.join(RESULTS, agent, "primeira-entrega.json");
   const first = phase === "principal" && existsSync(firstFile) ? JSON.parse(readFileSync(firstFile, "utf8")).rounds : [];
   const missed = Object.entries(rounds.flatMap((r) => r.evaluations.at(-1).failedConventions.map((c) => [c, r.scenario]))
@@ -34,7 +36,7 @@ for (const agent of ["claude", "codex"]) {
 
 Mediana, com o mínimo e o máximo entre parênteses.
 
-${table(["", ...keys.map((k) => `${k}: ${SCENARIOS[k]}`)], [
+${table(["", ...keys.map((k) => `${k}: ${LABELS[k]}`)], [
     ["Rodadas com sucesso", ...keys.map((k) => count(k, (r) => r.success))],
     ["Sucesso sem correção", ...keys.map((k) => count(k, (r) => r.firstTry))],
     ...metrics.map(([id, m]) => [m.label, ...keys.map((k) => {
@@ -72,7 +74,7 @@ ${table(["Rodada", "Prompts", "Tokens injetados pelo hook", "Chamadas às ferram
   writeAtomic(path.join(RESULTS, agent, "comparativo.svg"), dotPlot({
     title: `${NAMES[agent]}: o que cada contexto custou e entregou`,
     subtitle: `Um ponto por rodada, ${groups[keys[0]].length} por cenário. O traço e o número à direita são a mediana.`,
-    rows: keys.map((key) => ({ key, label: SCENARIOS[key] })),
+    rows: keys.map((key) => ({ key, label: LABELS[key] })),
     panels: [...(stats.cost ? [panel("cost")] : []), panel("total"), { ...panel("conventions"), ticks: [0, 5, 10, 15] }],
   }));
   console.log(`${agent}: ${rounds.length} rodadas em ${path.relative(process.cwd(), path.join(RESULTS, agent, "analise.md"))} e comparativo.svg`);

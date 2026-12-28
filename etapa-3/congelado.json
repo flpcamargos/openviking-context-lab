@@ -1,0 +1,45 @@
+{
+  "fingerprint": "eb982bcd55b4",
+  "frozenAt": "2026-12-28T06:50:12.871Z",
+  "inputs": {
+    "files": {
+      "etapa-2/contexto": "0a06e07d33123da4d2c7ef20a54da3b2797f29770c71ace67c43e66dd4c6bf6e",
+      "etapa-3/agents-docs.md": "408da436335d031697a9bff7c25b29046efa1fc3293a0ab6ff170d7ad5a2efdc",
+      "cenarios": "f41c3af3ec3f2bc72abec88d8eaa10f6319eb7c772caeecf881fb3b838834acd",
+      "docs/specs": "a643af47609090e9e45359c605b9247f047e49de46c7cd83e381909d9b4b76d1",
+      "avaliacao": "1af7f9fbe59fd832b4803b59e3025ce99d7b3af50801a2127010c0a75a1b4934",
+      "openviking": "6331e117aaf181d1db51f27dae849a7c132fbc308eb0814dfbb317a4143a33c8"
+    },
+    "pins": {
+      "orderService": {
+        "url": "https://github.com/fCamargosRibeiro/order-service.git",
+        "commit": "dc6da11"
+      },
+      "openvikingPlugin": {
+        "url": "https://github.com/volcengine/OpenViking.git",
+        "commit": "a5b735a42162cab72f94c22707ffca692018f30f",
+        "path": "examples/agent-hook-plugin"
+      },
+      "skills": {
+        "url": "https://github.com/mattpocock/skills.git",
+        "version": "1.3.1"
+      },
+      "openviking": "0.6.0",
+      "models": {
+        "embedding": "qwen3-embedding:0.6b",
+        "vlm": "qwen3.5:9b"
+      }
+    },
+    "claude": {
+      "model": "claude-sonnet-5-6",
+      "budgetUsd": 6
+    },
+    "maxCorrections": 2,
+    "codex": {
+      "version": "0.180.0",
+      "model": "gpt-6-luna",
+      "effort": "medium"
+    },
+    "codexDocBytes": 1048576
+  }
+}

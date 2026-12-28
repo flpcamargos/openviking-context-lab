@@ -31,7 +31,7 @@ Quando a aceitação ou a regressão falha, o agente recebe uma mensagem fixa co
 
 ## Os números em resumo
 
-Foram duas etapas, com 72 rodadas em dois agentes. Convenções, custo e tokens são a mediana por rodada.
+São três etapas, com 82 rodadas em dois agentes. Convenções, custo e tokens são a mediana por rodada.
 
 **Etapa 1: contexto pequeno** (13,8 KB, só do order-service)
 
@@ -55,6 +55,17 @@ Foram duas etapas, com 72 rodadas em dois agentes. Convenções, custo e tokens 
 | Codex: convenções (de 15) | 14 | 4 | 15 | 15 |
 | Codex: tokens (mil) | 5.075 | 1.260 | 1.032 | 1.807 |
 
+**Etapa 3: a mesma instrução com uma pasta comum**
+
+| | E: OpenViking + instrução | F: docs/ + instrução |
+|---|---|---|
+| Claude Code: passou sem correção | 5 de 5 | 5 de 5 |
+| Claude Code: convenções (de 15) | 15 | 15 |
+| Claude Code: custo (US$) | 0,85 | 0,91 |
+| Codex: passou sem correção | 5 de 5 | 5 de 5 |
+| Codex: convenções (de 15) | 15 | 15 |
+| Codex: tokens (mil) | 1.807 | 1.601 |
+
 Nem todo número aqui tem o mesmo peso. O que dá para afirmar, **para esta tarefa e este projeto**:
 
 | Conclusão | O que sustenta | Confiança |
@@ -64,6 +75,7 @@ Nem todo número aqui tem o mesmo peso. O que dá para afirmar, **para esta tare
 | Sem contexto, o agente tende a mexer em código que já existe | 7 de 8 rodadas, nos dois agentes | Alta |
 | Com contexto grande, o OpenViking gasta menos que o `AGENTS.md` completo | 55% mais barato no Claude Code, com faixas separadas | Alta no Claude Code; no Codex, C gastou menos e entregou pior |
 | O Codex só usa o OpenViking quando é instruído | 0 de 8 rodadas sem instrução, 5 de 5 com ela | Alta para este modelo; o Claude Code buscou sozinho nas 10 |
+| Uma pasta `docs/` com a mesma instrução substitui o OpenViking | 10 de 10 rodadas de primeira, com 14 ou 15 convenções; custo 7% maior na mediana do Claude Code, com faixas que se tocam | Média: dois agentes, mas uma tarefa só |
 | Com contexto pequeno, o OpenViking não economiza | 11% mais tokens na mediana, com faixas que se tocam | Baixa: só dá para dizer que a economia não apareceu |
 | Diferenças pequenas de tokens no Codex | rodadas do mesmo cenário variam até quatro vezes | Baixa: não usar |
 
@@ -183,17 +195,48 @@ O número de rodadas (5 por cenário em cada agente, 40 no total) e os critério
 
 Indexar os 200 KB levou 823 s e cerca de 388 mil tokens em modelos locais (241.515 no `qwen3.5:9b` e 146.092 no de embedding).
 
+## Etapa 3: a mesma instrução com uma pasta comum
+
+Na etapa 2, o Claude Code usou o OpenViking para listar uma pasta e ler os arquivos dela. Uma pasta comum do repositório também permite isso, então entrou o cenário F: os mesmos 200 KB em `docs/projetos/` e [a mesma instrução](etapa-3/agents-docs.md), com o caminho trocado. Os critérios foram escritos na [spec](specs/docs-comum/spec.md) antes de rodar:
+
+| Hipótese | Critério | Resultado |
+|---|---|---|
+| **H7:** a pasta comum entrega a mesma qualidade | toda rodada de F passa sem correção e segue 14 convenções ou mais, em cada agente | **Confirmada nos dois:** 5 de 5 em cada um, com 15 convenções no Claude Code e de 14 a 15 no Codex |
+| **H8:** a pasta comum não sai mais cara que o OpenViking | custo mediano de F em até US$ 0,93 (Claude Code) | **Confirmada, perto do limite:** US$ 0,91 |
+
+| Claude Code | E: OpenViking + instrução | F: docs/ + instrução |
+|---|---|---|
+| Sucesso sem correção | 5 de 5 | 5 de 5 |
+| Convenções seguidas (de 15) | 15 (15–15) | 15 (15–15) |
+| Custo por rodada (US$) | 0,85 (0,81–0,89) | 0,91 (0,82–1,02) |
+| Tokens, com cache lido (mil) | 1.372 (1.197–1.397) | 1.290 (1.048–1.661) |
+| Chamadas de ferramenta | 59 (53–66) | 115 (74–133) |
+
+![Custo, tokens e convenções dos cenários B a F, com um ponto por rodada](docs/results/etapa-3/claude/comparativo.svg)
+
+| Codex | E: OpenViking + instrução | F: docs/ + instrução |
+|---|---|---|
+| Sucesso sem correção | 5 de 5 | 5 de 5 |
+| Convenções seguidas (de 15) | 15 (15–15) | 15 (14–15) |
+| Tokens, com cache lido (mil) | 1.807 (978–3.561) | 1.601 (1.102–2.758) |
+| Chamadas de ferramenta | 26 (18–39) | 38 (18–40) |
+
+![Tokens e convenções dos cenários B a F no Codex, com um ponto por rodada](docs/results/etapa-3/codex/comparativo.svg)
+
+Pela leitura combinada na spec, o ganho do cenário E veio da instrução, e o servidor não fez falta nesta tarefa. As rodadas de E são da etapa 2, feitas no mesmo dia e com as mesmas versões. A diferença de tokens no Codex é pequena perto da variação entre as rodadas, então não dá para usar. O detalhe está em [`docs/evidence/06-pasta-comum-no-lugar-do-servidor.md`](docs/evidence/06-pasta-comum-no-lugar-do-servidor.md).
+
 ## Conclusão
 
 1. **Ter as convenções escritas vale a pena.** Sem contexto, os dois agentes entregaram uma API correta fora da arquitetura do projeto, e em 7 de 8 rodadas mexeram num construtor que já existia.
 2. **Um `AGENTS.md` curto foi a melhor escolha nas duas etapas.** Ele seguiu as 15 convenções em todas as 18 rodadas, com a menor mediana de custo no Claude Code.
 3. **O OpenViking compensa contra carregar tudo, quando há muito para carregar.** Com 200 KB, ele custou menos da metade do `AGENTS.md` completo no Claude Code. Com 13,8 KB, a economia não apareceu.
-4. **Se usar o OpenViking, escreva no `AGENTS.md` onde ele está e quando consultar.** Sem isso, o Codex ignorou o servidor nas 8 rodadas.
+4. **Uma pasta comum fez o mesmo que o servidor.** Com a mesma instrução, os arquivos em `docs/` deram a mesma qualidade nos dois agentes, por um custo parecido no Claude Code, sem servidor nem modelos para manter.
+5. **Se usar o OpenViking, escreva no `AGENTS.md` onde ele está e quando consultar.** Sem isso, o Codex ignorou o servidor nas 8 rodadas.
 
 ## Limites do estudo
 
 - **É um estudo de caso.** Uma tarefa, um projeto pequeno, dois agentes, 5 rodadas por cenário (3 no Codex da etapa 1). Não há teste estatístico, só a descrição do que foi medido.
-- **A tarefa é fácil para o modelo.** 71 das 72 rodadas chegaram a 18 de 18, então a aceitação quase não separa os cenários. Uma tarefa mais difícil pode dar outro resultado.
+- **A tarefa é fácil para o modelo.** 81 das 82 rodadas chegaram a 18 de 18, então a aceitação quase não separa os cenários. Uma tarefa mais difícil pode dar outro resultado.
 - **O contexto foi escrito para este experimento.** A pasta `contexto/`, a spec e os testes foram escritos com ajuda de IA e revisados pelo autor antes das rodadas. As convenções medidas são as que estão no contexto, o que favorece B, C e D. Num projeto real, a documentação costuma ser maior e mais desatualizada.
 - **O cenário B da etapa 2 é um extremo.** Pouca gente põe a documentação de seis projetos num `AGENTS.md` só, e isso favorece a H3.
 - **Os projetos são do mesmo autor.** Parte das convenções coincide entre eles, o que pode ter ajudado o cenário B.
@@ -210,11 +253,10 @@ Indexar os 200 KB levou 823 s e cerca de 388 mil tokens em modelos locais (241.5
 
 Repetir as mesmas rodadas ajuda pouco. Pela variação medida, seriam necessárias cerca de 30 rodadas por cenário para distinguir B de C em tokens no Claude Code (estimativa aproximada, para 80% de chance de ver uma diferença desse tamanho). E isso só confirmaria uma diferença de uns 8%, que dificilmente muda uma decisão.
 
-O que ajuda é variar as condições. A etapa 2 fez isso com o tamanho do contexto e com a instrução. Faltam, nesta ordem:
+O que ajuda é variar as condições. As etapas 2 e 3 fizeram isso com o tamanho do contexto, a instrução e a pasta comum. Faltam, nesta ordem:
 
-1. **A mesma instrução apontando para arquivos comuns.** Um `AGENTS.md` curto que manda ler uma pasta `docs/` do repositório. O Claude Code usou o OpenViking para listar uma pasta e ler os arquivos dela, então isso pode dar o mesmo resultado sem servidor.
-2. **Uma segunda tarefa, mais difícil.** Nesta, quase todos chegaram a 18 de 18.
-3. **Documentação de verdade de um projeto grande**, em que nem o agente saiba de antemão qual pasta abrir.
+1. **Uma segunda tarefa, mais difícil.** Nesta, quase todos chegaram a 18 de 18.
+2. **Documentação de verdade de um projeto grande**, em que nem o agente saiba de antemão qual pasta abrir.
 
 ## Quando o OpenViking pode compensar
 
@@ -244,6 +286,7 @@ openviking-context-lab/
 ├── avaliacao/        # testes escondidos (aceitação, regressão, convenções) e as soluções de controle
 ├── openviking/       # configuração do servidor
 ├── etapa-2/          # contexto grande e instrução do cenário E, com congelamento próprio
+├── etapa-3/          # instrução do cenário F; usa o contexto da etapa 2
 ├── scripts/          # instalação, congelamento, rodadas, avaliação e análise; testes em scripts/test/
 ├── specs/            # spec e tasks do experimento (Spec-Driven Development, ver AGENTS.md)
 ├── docs/             # a spec da tarefa, resultados de cada rodada, CSV, evidências, linha do tempo
@@ -254,7 +297,7 @@ O `congelado.json` guarda o hash de `contexto/`, `cenarios/`, `avaliacao/`, `ope
 
 ## Como rodar
 
-Pré-requisitos: Windows 11 com WSL (Ubuntu), Git, Node.js 22+, JDK 25, Ollama e o Claude Code com login feito. O Codex é opcional. As 20 rodadas do Claude Code custaram o equivalente a US$ 15,77 em preço de API na etapa 1 e US$ 21,65 na etapa 2, com cerca de uma hora de agente em cada.
+Pré-requisitos: Windows 11 com WSL (Ubuntu), Git, Node.js 22+, JDK 25, Ollama e o Claude Code com login feito. O Codex é opcional. As 20 rodadas do Claude Code custaram o equivalente a US$ 15,77 em preço de API na etapa 1 e US$ 21,65 na etapa 2, com cerca de uma hora de agente em cada. As 5 da etapa 3 custaram US$ 4,55.
 
 ```bash
 node scripts/setup.mjs claude             # skills e plugin, nas versões fixas
@@ -271,9 +314,9 @@ node scripts/analyze.mjs                       # analise.md, comparativo.svg e o
 node scripts/openviking.mjs down
 ```
 
-Para a etapa 2, os comandos são os mesmos com `ETAPA=2` na frente, e `--rounds 5` também no Codex. O `node scripts/build-context.mjs` monta o contexto grande de novo, a partir dos commits fixos.
+Para as etapas 2 e 3, os comandos são os mesmos com `ETAPA=2` ou `ETAPA=3` na frente, e `--rounds 5` também no Codex. A etapa 3 não usa o OpenViking. O `node scripts/build-context.mjs` monta o contexto grande de novo, a partir dos commits fixos.
 
-**Todos os comandos podem ser repetidos.** Uma rodada pronta é pulada, e uma interrompida no meio recomeça do zero. Se o limite de uso do plano acabar, o script para com o código 2, e o mesmo comando continua depois. Neste repositório as 72 rodadas já estão prontas, então `--phase principal` não gasta nada; use `--redo` para refazer.
+**Todos os comandos podem ser repetidos.** Uma rodada pronta é pulada, e uma interrompida no meio recomeça do zero. Se o limite de uso do plano acabar, o script para com o código 2, e o mesmo comando continua depois. Neste repositório as 82 rodadas já estão prontas, então `--phase principal` não gasta nada; use `--redo` para refazer.
 
 Opções do `run-study.mjs`:
 - `--phase`: `piloto` ou `principal`.
@@ -285,7 +328,7 @@ Opções do `run-study.mjs`:
 - `--dry-run`: mostra o que falta, sem rodar.
 
 Variáveis de ambiente:
-- `ETAPA` (padrão `1`): `2` usa o contexto grande e grava em `docs/results/etapa-2/`.
+- `ETAPA` (padrão `1`): `2` usa o contexto grande e grava em `docs/results/etapa-2/`; `3` põe esse contexto numa pasta do repositório e grava em `docs/results/etapa-3/`.
 - `RUNS_DIR` (padrão `D:/ov-runs` no Windows): onde ficam as pastas de trabalho. Precisa ficar fora deste repositório, porque os agentes leem o `AGENTS.md` das pastas acima.
 - `LAB_JAVA_HOME`: caminho do JDK 25, se ele não estiver em `~/.jdks`.
 - `OV_DISTRO` (padrão `Ubuntu`): distribuição do WSL.

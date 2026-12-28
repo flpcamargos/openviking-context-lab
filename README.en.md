@@ -31,7 +31,7 @@ When acceptance or regression fails, the agent gets a fixed message with the tes
 
 ## The numbers at a glance
 
-There were two stages, with 72 rounds in two agents. Conventions, cost and tokens are the median per round.
+There are three stages, with 82 rounds in two agents. Conventions, cost and tokens are the median per round.
 
 **Stage 1: small context** (13.8 KB, order-service only)
 
@@ -55,6 +55,17 @@ There were two stages, with 72 rounds in two agents. Conventions, cost and token
 | Codex: conventions (of 15) | 14 | 4 | 15 | 15 |
 | Codex: tokens (thousands) | 5,075 | 1,260 | 1,032 | 1,807 |
 
+**Stage 3: the same instruction with a plain folder**
+
+| | E: OpenViking + instruction | F: docs/ + instruction |
+|---|---|---|
+| Claude Code: passed without a correction | 5 of 5 | 5 of 5 |
+| Claude Code: conventions (of 15) | 15 | 15 |
+| Claude Code: cost (US$) | 0.85 | 0.91 |
+| Codex: passed without a correction | 5 of 5 | 5 of 5 |
+| Codex: conventions (of 15) | 15 | 15 |
+| Codex: tokens (thousands) | 1,807 | 1,601 |
+
 Not every number here carries the same weight. What can be claimed, **for this task and this project**:
 
 | Conclusion | What supports it | Confidence |
@@ -64,6 +75,7 @@ Not every number here carries the same weight. What can be claimed, **for this t
 | Without context, the agent tends to touch existing code | 7 of 8 rounds, with both agents | High |
 | With a large context, OpenViking costs less than the full `AGENTS.md` | 55% cheaper in Claude Code, with separate ranges | High in Claude Code; in Codex, C used less and delivered worse |
 | Codex only uses OpenViking when told to | 0 of 8 rounds without the instruction, 5 of 5 with it | High for this model; Claude Code fetched on its own in all 10 |
+| A `docs/` folder with the same instruction replaces OpenViking | 10 of 10 rounds passed on the first try, with 14 or 15 conventions; 7% higher median cost in Claude Code, with overlapping ranges | Medium: two agents, but a single task |
 | With a small context, OpenViking doesn't save | 11% more tokens in the median, with overlapping ranges | Low: all we can say is that the saving didn't show up |
 | Small token differences in Codex | rounds of the same scenario vary by up to four times | Low: don't use |
 
@@ -183,17 +195,48 @@ The number of rounds (5 per scenario in each agent, 40 in total) and the criteri
 
 Indexing the 200 KB took 823 s and about 388 thousand tokens in local models (241,515 in `qwen3.5:9b` and 146,092 in the embedding model).
 
+## Stage 3: the same instruction with a plain folder
+
+In stage 2, Claude Code used OpenViking to list a folder and read its files. A plain folder in the repository allows that too, so scenario F was added: the same 200 KB in `docs/projetos/` and [the same instruction](etapa-3/agents-docs.md), with the path changed. The criteria were written in the [spec](specs/docs-comum/spec.md) (in Portuguese) before running:
+
+| Hypothesis | Criterion | Result |
+|---|---|---|
+| **H7:** the plain folder delivers the same quality | every F round passes without a correction and follows 14 conventions or more, in each agent | **Confirmed in both:** 5 of 5 in each, with 15 conventions in Claude Code and 14 to 15 in Codex |
+| **H8:** the plain folder doesn't cost more than OpenViking | F's median cost up to US$ 0.93 (Claude Code) | **Confirmed, close to the limit:** US$ 0.91 |
+
+| Claude Code | E: OpenViking + instruction | F: docs/ + instruction |
+|---|---|---|
+| Passed without a correction | 5 of 5 | 5 of 5 |
+| Conventions followed (of 15) | 15 (15–15) | 15 (15–15) |
+| Cost per round (US$) | 0.85 (0.81–0.89) | 0.91 (0.82–1.02) |
+| Tokens, with cache reads (thousands) | 1,372 (1,197–1,397) | 1,290 (1,048–1,661) |
+| Tool calls | 59 (53–66) | 115 (74–133) |
+
+![Cost, tokens and conventions for scenarios B to F, one dot per round](docs/results/etapa-3/claude/comparativo.svg)
+
+| Codex | E: OpenViking + instruction | F: docs/ + instruction |
+|---|---|---|
+| Passed without a correction | 5 of 5 | 5 of 5 |
+| Conventions followed (of 15) | 15 (15–15) | 15 (14–15) |
+| Tokens, with cache reads (thousands) | 1,807 (978–3,561) | 1,601 (1,102–2,758) |
+| Tool calls | 26 (18–39) | 38 (18–40) |
+
+![Tokens and conventions for scenarios B to F in Codex, one dot per round](docs/results/etapa-3/codex/comparativo.svg)
+
+By the reading agreed in the spec, the gain of scenario E came from the instruction, and the server wasn't missed in this task. The E rounds are from stage 2, run on the same day with the same versions. The token difference in Codex is small next to the variation between rounds, so it can't be used. Details in [`docs/evidence/06-pasta-comum-no-lugar-do-servidor.md`](docs/evidence/06-pasta-comum-no-lugar-do-servidor.md) (in Portuguese).
+
 ## Conclusion
 
 1. **Writing the conventions down pays off.** Without context, both agents delivered a correct API outside the project's architecture, and in 7 of 8 rounds they touched a constructor that already existed.
 2. **A short `AGENTS.md` was the best choice in both stages.** It followed all 15 conventions in all 18 rounds, with the lowest median cost in Claude Code.
 3. **OpenViking pays off against loading everything, when there is a lot to load.** With 200 KB, it cost less than half of the full `AGENTS.md` in Claude Code. With 13.8 KB, the saving didn't show up.
-4. **If you use OpenViking, write in `AGENTS.md` where it is and when to consult it.** Without that, Codex ignored the server in all 8 rounds.
+4. **A plain folder did the same as the server.** With the same instruction, the files in `docs/` gave the same quality in both agents, at a similar cost in Claude Code, with no server or models to maintain.
+5. **If you use OpenViking, write in `AGENTS.md` where it is and when to consult it.** Without that, Codex ignored the server in all 8 rounds.
 
 ## Limits of the study
 
 - **It is a case study.** One task, one small project, two agents, 5 rounds per scenario (3 in Codex in stage 1). There is no statistical test, only a description of what was measured.
-- **The task is easy for the model.** 71 of the 72 rounds reached 18 of 18, so acceptance hardly separates the scenarios. A harder task may give a different result.
+- **The task is easy for the model.** 81 of the 82 rounds reached 18 of 18, so acceptance hardly separates the scenarios. A harder task may give a different result.
 - **The context was written for this experiment.** The `contexto/` folder, the spec and the tests were written with AI help and reviewed by the author before the rounds. The conventions measured are the ones in the context, which favors B, C and D. In a real project, documentation is usually larger and more outdated.
 - **Scenario B in stage 2 is an extreme.** Few people put the documentation of six projects in a single `AGENTS.md`, and that favors H3.
 - **The projects share the same author.** Some conventions coincide between them, which may have helped scenario B.
@@ -210,11 +253,10 @@ Indexing the 200 KB took 823 s and about 388 thousand tokens in local models (24
 
 Repeating the same rounds helps little. Given the measured variation, it would take about 30 rounds per scenario to tell B from C in tokens in Claude Code (a rough estimate, for an 80% chance of seeing a difference of that size). And that would only confirm a difference of about 8%, which is unlikely to change a decision.
 
-What helps is varying the conditions. Stage 2 did that with the context size and the instruction. Still missing, in this order:
+What helps is varying the conditions. Stages 2 and 3 did that with the context size, the instruction and the plain folder. Still missing, in this order:
 
-1. **The same instruction pointing to plain files.** A short `AGENTS.md` telling the agent to read a `docs/` folder in the repository. Claude Code used OpenViking to list a folder and read its files, so this may give the same result without a server.
-2. **A second, harder task.** In this one almost everyone reached 18 of 18.
-3. **Real documentation of a large project**, where not even the agent knows in advance which folder to open.
+1. **A second, harder task.** In this one almost everyone reached 18 of 18.
+2. **Real documentation of a large project**, where not even the agent knows in advance which folder to open.
 
 ## When OpenViking may pay off
 
@@ -244,6 +286,7 @@ openviking-context-lab/
 ├── avaliacao/        # hidden tests (acceptance, regression, conventions) and the control solutions
 ├── openviking/       # server configuration
 ├── etapa-2/          # large context and the instruction of scenario E, with its own freeze
+├── etapa-3/          # instruction of scenario F; uses the stage 2 context
 ├── scripts/          # setup, freezing, rounds, evaluation and analysis; tests in scripts/test/
 ├── specs/            # spec and tasks of the experiment (Spec-Driven Development, see AGENTS.md)
 ├── docs/             # the task spec, results of each round, CSV, evidence, timeline
@@ -254,7 +297,7 @@ openviking-context-lab/
 
 ## How to run
 
-Prerequisites: Windows 11 with WSL (Ubuntu), Git, Node.js 22+, JDK 25, Ollama, and Claude Code already logged in. Codex is optional. The 20 Claude Code rounds cost the equivalent of US$ 15.77 at API prices in stage 1 and US$ 21.65 in stage 2, with about one hour of agent time in each.
+Prerequisites: Windows 11 with WSL (Ubuntu), Git, Node.js 22+, JDK 25, Ollama, and Claude Code already logged in. Codex is optional. The 20 Claude Code rounds cost the equivalent of US$ 15.77 at API prices in stage 1 and US$ 21.65 in stage 2, with about one hour of agent time in each. The 5 rounds of stage 3 cost US$ 4.55.
 
 ```bash
 node scripts/setup.mjs claude             # skills and plugin, at the pinned versions
@@ -271,9 +314,9 @@ node scripts/analyze.mjs                       # analise.md, comparativo.svg and
 node scripts/openviking.mjs down
 ```
 
-For stage 2, the commands are the same with `ETAPA=2` in front, and `--rounds 5` for Codex as well. `node scripts/build-context.mjs` rebuilds the large context from the pinned commits.
+For stages 2 and 3, the commands are the same with `ETAPA=2` or `ETAPA=3` in front, and `--rounds 5` for Codex as well. Stage 3 doesn't use OpenViking. `node scripts/build-context.mjs` rebuilds the large context from the pinned commits.
 
-**Every command can be repeated.** A finished round is skipped, and one interrupted halfway starts over. If the plan's usage limit runs out, the script stops with exit code 2, and the same command continues later. In this repository the 72 rounds are already done, so `--phase principal` spends nothing; use `--redo` to run them again.
+**Every command can be repeated.** A finished round is skipped, and one interrupted halfway starts over. If the plan's usage limit runs out, the script stops with exit code 2, and the same command continues later. In this repository the 82 rounds are already done, so `--phase principal` spends nothing; use `--redo` to run them again.
 
 `run-study.mjs` options:
 - `--phase`: `piloto` (pilot) or `principal` (main).
@@ -285,7 +328,7 @@ For stage 2, the commands are the same with `ETAPA=2` in front, and `--rounds 5`
 - `--dry-run`: shows what is left, without running.
 
 Environment variables:
-- `ETAPA` (default `1`): `2` uses the large context and writes to `docs/results/etapa-2/`.
+- `ETAPA` (default `1`): `2` uses the large context and writes to `docs/results/etapa-2/`; `3` puts that context in a repository folder and writes to `docs/results/etapa-3/`.
 - `RUNS_DIR` (default `D:/ov-runs` on Windows): where the working folders go. It must be outside this repository, because agents read the `AGENTS.md` of parent folders.
 - `LAB_JAVA_HOME`: path to JDK 25, if it isn't in `~/.jdks`.
 - `OV_DISTRO` (default `Ubuntu`): the WSL distribution.

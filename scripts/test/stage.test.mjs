@@ -28,8 +28,30 @@ test("a etapa 1 deve continuar com a impressão digital das rodadas já feitas",
   assert.equal(stage.budget, 2);
 });
 
+test("a etapa 3 deve entregar o contexto da etapa 2 numa pasta comum, sem OpenViking", () => {
+  const stage = inStage("3", CODE);
+  assert.deepEqual(stage.scenarios, ["F"]);
+  assert.deepEqual(stage.openViking, []);
+  assert.ok(stage.results.endsWith("docs/results/etapa-3"));
+  assert.ok(stage.agentsMd.F > 0 && stage.agentsMd.F < 500);
+  const files = inStage("3", `
+    import { CONTEXT } from "./scripts/lib/config.mjs";
+    import { mkdtempSync, rmSync } from "node:fs";
+    import { tmpdir } from "node:os";
+    import path from "node:path";
+    import { hashFiles } from "./scripts/lib/freeze.mjs";
+    import { prepareWorkspace } from "./scripts/lib/workspace.mjs";
+    const base = mkdtempSync(path.join(tmpdir(), "etapa-3-"));
+    const dir = path.join(base, "order-service");
+    prepareWorkspace(dir, "F");
+    console.log(JSON.stringify({ copied: hashFiles(path.join(dir, "docs", "projetos"), ["."]), source: hashFiles(CONTEXT, ["."]) }));
+    rmSync(base, { recursive: true, force: true });`);
+  assert.equal(files.copied, files.source);
+});
+
 test("a etapa 2 deve usar o contexto grande e gravar à parte", () => {
   const stage = inStage("2", CODE);
+  assert.equal(stage.now, stage.frozen);
   assert.deepEqual(stage.scenarios, ["B", "C", "D", "E"]);
   assert.deepEqual(stage.openViking, ["C", "E"]);
   assert.ok(stage.results.endsWith("docs/results/etapa-2"));
