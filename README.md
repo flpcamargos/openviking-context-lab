@@ -245,6 +245,8 @@ Pela leitura combinada na spec, o ganho do cenário E veio da instrução, e o s
 - **Parte das convenções passa sem mérito.** Algumas regras proíbem algo que A não chegou a usar, então de 4 a 6 em A não quer dizer que o agente descobriu essas convenções.
 - **Os resumos do OpenViking têm erros.** Eles foram gerados por um modelo local pequeno (`qwen3.5:9b`). Um modelo melhor pode mudar o que o agente decide abrir.
 - **C e E usam só a recuperação.** A captura automática de memória ficou desligada, para uma rodada não ensinar a seguinte. Memória entre sessões e contexto dividido por um time não foram medidos.
+- **O custo é só o do agente.** A indexação, a máquina e a manutenção do servidor não entram nos valores em dólar. A indexação foi medida à parte, em tempo e em tokens dos modelos locais.
+- **O servidor é local, mas os agentes não.** A indexação e a busca rodaram na máquina, e os trechos entregues foram para os modelos do Claude Code e do Codex, na nuvem. Rodar o OpenViking localmente não garante que a documentação fique só na máquina.
 - **O cache pesa no total de tokens.** A maior parte dos tokens é cache lido, que custa bem menos. Por isso o custo e os tokens aparecem separados.
 - **O Codex não conseguiu fazer commit.** O sandbox dele não deixa gravar na pasta `.git`. Isso valeu para todos os cenários, e a avaliação lê os arquivos, não o commit.
 - **As versões mudam rápido.** Os números valem para as versões da seção [Stack](#stack).
